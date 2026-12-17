@@ -1,3 +1,109 @@
+## v0.2.96 - 2026-12-17 (Published)
+
+Previous production release: v0.2.95 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.95)
+Source: https://github.com/uptaxai/uptax-integrations, baseline 2967b42213ba7e83708c82cd6af77b57605a1b6d, candidate 4b6781f64b911785f72fe2e45f2e1de94d0895e7
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.96
+
+Candidate v0.2.96, source: 4b6781f64b911785f72fe2e45f2e1de94d0895e7 (uptax-integrations branch release/desktop-0.2.96; the installer is built from this exact commit). Bundled UI: uptax-frontend 90956773082fc15b02a9ac364ed3c4fa6aa148f5 (branch release/desktop-0.2.96-ui). Previous production: v0.2.95 (release id 486056765, source 2967b42213ba7e83708c82cd6af77b57605a1b6d).
+
+Previous production: **v0.2.95** (published 2026-12-17, release notes source `2967b42213ba7e83708c82cd6af77b57605a1b6d`;
+installer `UpTax-Setup-0.2.95.exe`, SHA-256 `7f3b6fab7aac8c3069bab54158cb16f107df9806818bba11695613338a92edee`). This
+release contains that commit; the published v0.2.95 installer payload is the preservation baseline
+(`desktop/electron-builder.release-0296.cjs`). Everything in v0.2.95 ships unchanged (Lacerte Form 1040 converter fixes,
+the Drake form/year gate, the ProSeries Send offer for TY2026 business returns, the ProSeries 1120-S/1120 review fixes)
+except the ProSeries TY2026 changes and the bundled UI below. The final candidate source SHA goes in the
+release notes.
+
+### Fixed
+
+- **Send to ProSeries greyed out.** The bundled UI disabled the button whenever the desktop's package list did not name the
+  return's package (for example a TY2026 return on a PC where the TY2026 profile was paused, shown as "ProSeries 2025 was not
+  found"). The button is now always clickable in the desktop app; after the click the desktop checks the return's package and
+  tax year and says why a return cannot be sent (uptax-frontend #46).
+- **A verified import was titled "Send to ProSeries stopped".** An import whose every planned value was saved and read back,
+  with items left for the preparer, is now shown as imported for preparer review (uptax-frontend #47).
+- **Send to ProSeries was paused on PCs with ProSeries 2026.06.13.** ProSeries updated its program and return-file
+  component (`protax26.exe` `c2ce7a1c…`, `ZipFileContainerAPI.dll` `19b1d642…`); v0.2.94 and v0.2.95 pin 2026.05.12 and
+  pause Send for every TY2026 package ("ProSeries was updated since UpTax proved its fields"). Every TY2026 package is
+  re-proven on 2026.06.13 by native runs (synthetic data, stage, Full Calc, save, exact HomeBase reopen) of this source:
+  - 1040: 1,817 verified destinations (v0.2.95: 1,765), from the shipped ledger plus 82 runs on 2026.06.13.
+  - 1120-S: 218 (new + update runs, 646/646 inputs each, federal controls exact), run with the v0.2.95 planner fixes.
+  - 1065: 310 (six runs: 181, 181, 138, 307, 307, 305 inputs, all read back).
+  - 1120: 222 (seven runs, 0 failed), run with the v0.2.95 planner fixes and built with its zero-value rule.
+  The 1040, 1120-S, 1065 and 1120 federal form sets did not change.
+- ProSeries TY2026 1040 (live and synthetic imports of the 2026Test1 returns):
+  - capital gains entered as totals per Form 8949 box on each 1099-B statement; Schedule B rows 1-6; Form 1098
+    without the preparer Pub. 936 loans (box 7 = main home); Social Security, Schedule C and student-loan pickers;
+  - charity: every counted cash gift on Schedule A line 15 (ProSeries applies the 2026 floor and the non-itemizer
+    deduction); multi-business Schedule C (spouse owner per copy); 1-4 dated estimated payments; Schedule B extra
+    boxes with cents; 1099-R documents (all boxes and state rows, ownerless on Single/HOH = taxpayer, 5-digit ZIP);
+  - K-1s with Schedule K-3 attached, duplicate code AJ and UpTax-default participation are imported and flagged;
+    S-corporation K-1 basis facts no longer hold a loss UpTax allowed in full;
+  - owners from the SSN printed on the document (W-2, 1099-B statement) and Form 6781 account owners from the
+    matching broker box 11; no-Form-1116 foreign tax credit; UpTax-default QBI answer (flagged); Form 2210 "IRS to
+    figure penalty" when UpTax figures none; Form 8606 nondeductible-contribution answer is always held for review;
+  - updating an existing return adds a missing W-2 copy with ProSeries' own picker, ignores unused zero placeholders,
+    and keeps each 1099-B statement on its existing worksheet copy (a moved statement no longer leaves the previous
+    one's rows: QA #380 showed an extra 11,374 of capital gain before this fix);
+  - readback compares whole-dollar cells in whole dollars (1099-R, 1098 half-up, Form 6781, Schedule B/C);
+  - a saved-value readback failure is reported at the "Verify" step, not "Convert JSON";
+  - a cleared radio option (for example the taxpayer/joint owner boxes of a spouse's Schedule C or a Form 1098) that
+    ProSeries drops from the saved return is read back as unchecked: the desktop kept the planner's "inactive" mark
+    out of the send plan, so QA #380 stopped at 166 of 168 when one save dropped Schedule C copy 2 OWNT/OWNJ;
+  - the packaged app ships the K-1 proof list (`lib/*.js` only: a `.json` list would have failed every 1040 send).
+
+### Added
+
+- None beyond the fixes above.
+
+### Changed or removed
+
+- Bundled UI: uptax-frontend `release/desktop-0.2.96-ui` `90956773082fc15b02a9ac364ed3c4fa6aa148f5` = `main` (`e0b72b16`, includes #47)
+  plus #46. v0.2.95 bundled `b05c07572`; the other `main` changes since then are the web app's current screens.
+- ProSeries TY2026 profiles: 1040 1,817 verified (was 1,765); 1120-S 218, 1065 310, 1120 222 (unchanged counts,
+  re-proven on 2026.06.13). TY2025 ProSeries, Lacerte, Drake, CCH and ATX are unchanged.
+- Removed: none. No form, tax year or tax-software support removed.
+
+### Preservation and validation
+
+- Source: `2967b4221` (published v0.2.95) is an ancestor of the candidate; the only source differences are the
+  ProSeries bridge (`integrations/pro series`), `desktop/lib/proseries-import.js` (verify-step label, inactive radio options), two desktop
+  tests and the version/release profile. `integrations/lacerte` and the Drake source are identical to v0.2.95.
+- Baseline: the published v0.2.95 installer (hash above) expanded and snapshotted; the build keeps the bundled UI,
+  Drake importer, CCH test profile, TY2025 ProSeries 1040 profile/proof and ATX templates byte-identical and every
+  v0.2.95 bridge file; the bundled UI is a clean, mocks-disabled build of the commit above.
+- Tests on the release source: ProSeries JS 815 pass / 7 skipped, desktop 551 pass / 6 skipped (CCH real writer
+  not on the build PC), release gate 14/14. `run-tests.sh`: every non-Lacerte suite passes; the Lacerte suites fail
+  on the build PC only because Lacerte is not installed and Windows blocks their PowerShell scripts (source
+  identical to v0.2.95); ATX and licensed Drake suites skipped (not installed).
+- Install: silent current-user install of the published v0.2.95 installer, then this 0.2.96 installer over it: both
+  exit 0, 2,909 installed files byte-identical to the build (the PC's all-users install was not changed).
+- #380 (engagement 876) imported live through the installed build into ProSeries 2026.06.13: 168/168 values verified after
+  reopening and all 20 compared Form 1040 lines equal to UpTax.
+
+### Upgrade steps
+
+- Install over 0.2.95 (or let the updater install it). A PC with an unpublished local 0.2.95 QA build should install
+  this release from the release page.
+
+### Known limitations
+
+- Release gate: published at the owner's request (2026-12-17) with the source-tests check NOT passed: the Lacerte suites
+  (138 of 408) could not run on the build PC (Lacerte not installed; backend/schema pins not configured). The Lacerte source
+  is byte-identical to v0.2.95. Every other gate check passed (package, mapping regression, install/update, payload
+  provenance, source review). Run ./run-tests.sh on a PC with Lacerte and record the result.
+
+- Values UpTax does not export are left for the preparer and listed: dependents' birth dates and months lived with
+  the taxpayer, rental owners on joint returns, Form 1098 loan use and owners, W-2 box 14 classifications, the
+  allocation of an S-corporation K-1 with ordinary and rental income, prior-year facts for state refunds, missing
+  taxpayer/spouse SSNs (no new client can be created without them).
+- TY2026 1040 cells the converter marks proven but no 2026.06.13 run read back (mostly repeated 1099-B worksheet rows
+  and copies) are left for manual entry.
+- 1099-DA digital-asset lots (Form 8949 boxes G-L), employee-stock-plan corrected basis and Schedule C car and truck
+  expenses are not imported.
+
+Note: v0.2.92 to v0.2.95 were published without entries in this file; their GitHub release notes are the record.
+
 ## v0.2.91 - 2026-11-25 (Published)
 
 Source: a45c5cffc909db5d2531d07d5c3c8d6e8f50f103
