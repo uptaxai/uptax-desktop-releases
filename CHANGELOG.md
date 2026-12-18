@@ -1,3 +1,133 @@
+## v0.2.97 - 2026-12-18 (Published)
+
+Previous production release: v0.2.96 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.96)
+Source: https://github.com/uptaxai/uptax-integrations, baseline 4b6781f64b911785f72fe2e45f2e1de94d0895e7, candidate 12c154bbbf25743356faef87c47705cfaa71bde8
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.97
+Published as Latest on 2026-12-18 at the user's direction with the source-tests gate check recorded as failed (Lacerte suites need a Lacerte install and the pinned backend, not present on the build PC; Lacerte code unchanged from v0.2.96). Published assets downloaded and verified byte-identical to the tested build.
+
+Candidate v0.2.97, source: 12c154bbbf25743356faef87c47705cfaa71bde8 (uptax-integrations branch release/desktop-0.2.97; the installer is built from this exact commit). Bundled UI: uptax-frontend 4dcc3e55fdb54dbcf7cbdcc4112543880013dd7b (branch release/desktop-0.2.97-ui). Previous production: v0.2.96 (release id 486358579, source 4b6781f64b911785f72fe2e45f2e1de94d0895e7). Installer SHA-256 78a7af659700b36eb21ba03145e9e487f4572b535aebc9b46d0a3f1626d94874.
+
+Previous production: **v0.2.96** (published 2026-12-17, source `4b6781f64b911785f72fe2e45f2e1de94d0895e7`; installer
+`UpTax-Setup-0.2.96.exe`, SHA-256 `a5aa52fea12b753e3f9e5d9bf78c593c09ffc9258b30470ea1465ee65aa1a810`). This release contains
+that commit; the published v0.2.96 installer payload is the preservation baseline (`desktop/electron-builder.release-0297.cjs`).
+Everything in v0.2.96 ships unchanged except the Send to ProSeries fixes below, found by sending 2026Test1 returns through
+the app after v0.2.96 (QA "Copy of return 399" and "Copy of return 320") and by synthetic coverage runs. The final candidate
+source SHA goes in the release notes.
+
+### Fixed
+
+- **Sending to a client that already exists in ProSeries stopped with "Send to ProSeries stopped".** Three causes, all fixed:
+  - A client created by an earlier send lacked forms now planned. When UpTax added them, ProSeries reset some of its own
+    unused defaults (country "USA", Schedule 1-A and e-file worksheet flags, saved as not used); UpTax's safety check counted
+    those as changed entries, restored the return and stopped (PROSERIES_FORM_ADD_FAILED, 37 cells on "Copy of return 399").
+    Values ProSeries saved as not used are no longer counted; every value in effect is still compared exactly.
+  - K-1 worksheets (partnership and S corporation) with a taxpayer or spouse owner could not be added to an existing client,
+    so the whole send was refused and nothing was written (PROSERIES_FORM_ABSENT, "Copy of return 320"). They are now added
+    and their owner is set the same proven way as on a new client.
+  - Forms UpTax still cannot add to an existing client (for example dependent or payer-row worksheets) no longer refuse the
+    whole send: after you approve updating the return, their values are listed under "Enter by hand in ProSeries" with the
+    form to add, and every other value is written and verified.
+- A new broker statement on an existing client could end "PROSERIES_RESULT_INVALID" (the 1099-B worksheet copies are
+  renumbered to keep each statement on its own copy; the app now reads the renumbered plan).
+- Sends could stop with "Exact HomeBase open requires one foreground ProSeries frame and no modal" when ProSeries was not
+  in front for a moment (right after the "Update existing return?" box or while ProSeries showed its "completing
+  calculations" window). The open now waits for the mouse and keyboard to be idle, for that window to close and for
+  ProSeries to be in front, and retries up to three times before any click; unknown dialogs still stop the send.
+- After a failed verify the return stayed open in ProSeries without UpTax's left-open record, so every later send stopped
+  with "return open" until someone closed it by hand. The record is now written, so the next send closes it if nobody
+  changed it.
+- A new client could not be created when ten ProSeries clients already had the same name letters and SSN last four
+  ("No free ProSeries client file name"); 90 more 8-character names are now tried.
+- The same safety check also stopped updates when ProSeries created a cell that did not exist or was blank before (Form
+  1040 line 13 boxes and Schedule D markers appear with Schedule D) or touched its own bookkeeping (activity time, e-file
+  error list, copy count). Those are no longer counted; a value that was in effect and changed still stops the add.
+- The result now says how many values were saved and verified (for example "168 values saved in ProSeries and verified
+  after reopening") instead of "0 candidate fields written", which read as nothing filled.
+- ProSeries TY2026 Form 1040 converter (each found by sending synthetic copies of 2026Test1 returns):
+  - Estimated-tax installments and the extension payment (Tax Payments worksheet) carried no form picker, so a return
+    with them was refused as PROSERIES_PLAN_INVALID; they now open the worksheet like other forms.
+  - A Schedule C address-worksheet amount ending in 50 cents read back as a mismatch (ProSeries rounds it half up);
+    readback now expects the rounded dollar.
+  - Form 1098 owner is taken from the stated owner or the borrower SSN printed on the form (a joint owner only on a joint
+    return); before, a 1098 with only a printed SSN was held (14 returns).
+  - Form 1098 real-estate tax comes from the escrow disbursement table when box 10 is blank (as UpTax computed it), with a
+    review item. A lender name longer than two 30-character lines is shortened at a word with a review item instead of
+    holding the 1098; box 8 property address over 40 characters likewise.
+  - Form 1098-T school name over 17 characters is shortened and cents are rounded half up, each with a review item.
+  - 1099-R extra cells take the document's owner on a joint return and the taxpayer when no owner is stated on a
+    Single/Head of household return.
+  - A ZIP+4 written with a space ("NNNNN NNNN") is accepted.
+  - K-1: a box code that appears twice is imported on its own row and flagged instead of holding the K-1's amounts;
+    item K liability shares and the item G partner-type wording are read as information.
+  - K-1 material participation is not written when UpTax's own facts disagree about it; a review item names both.
+  - The net operating loss carryover worksheet is held when a K-1 that feeds it is held.
+  - Partnership basis worksheet facts are information when UpTax's basis computation allowed every loss (as for
+    S corporations already).
+  - A capital-loss carryover or Form 6781 input the route does not read now holds that row instead of dropping it.
+
+### Added
+
+- 133 more ProSeries TY2026 Form 1040 cells written and read back natively (K-1 Partner copies 1-8, K-1 S Corp coded
+  rows, Schedule B line 5, Form 1098 copies 2-3, 1099-R copy 3 box 1), and the 1040 profile now has 1,825 verified
+  fields (v0.2.96: 1,817), with 181 fields proven on more form copies, from 134 native runs on ProSeries 2026.06.13.
+- Fewer false "enter by hand" items: Form 6781 and capital-loss carryover inputs fully written by their route, student
+  loan interest that restates the 1098-E, W-2 boxes 7/8/10 stated as zero and an empty Schedule C are checks, not manual
+  items. A Schedule C that is empty only because its UpTax decisions are held names the held fields.
+
+### Changed or removed
+
+- Bundled UI: uptax-frontend `release/desktop-0.2.97-ui` (`4dcc3e55`) = v0.2.96's UI (`90956773`) plus the result
+  wording above.
+- ProSeries TY2026 profiles: 1040 1,817 → 1,825 verified; 1120-S 218, 1065 310 and 1120 222 unchanged.
+- Rental (route still pending native proof, so not yet used by Send): description shortened to 30 characters, two-line
+  and comma-less addresses parsed when the split is unambiguous.
+- Removed: none. No form, tax year or tax-software support removed. Lacerte, Drake and ProConnect code is unchanged.
+
+### Preservation and validation
+
+- Source: `4b6781f64` (v0.2.96) is an ancestor of the candidate; the whole diff (29 source files under `desktop/` and
+  `integrations/pro series/`, plus this changelog) was reviewed.
+- Tests: ProSeries JavaScript 848 (841 pass, 7 skipped, 0 fail); desktop 557 (551 pass, 6 skipped, 0 fail);
+  ProSeries PowerShell suites 35 of 35 files pass; release gate tests 19/19; uptax-frontend Send dialog browser test and bridge tests (33/33) pass.
+  `./run-tests.sh` (script policy bypassed and a fixture git identity for the test processes only, as for v0.2.96):
+  release verification 2, desktop 60, drake-online 22, uptax-guided 28, proconnect-tax 100, olt-pro-tax 12, cloud-prep
+  7, taxdome-zip 1, cch-axcess 43, drake and atx inspect ok. SKIP: licensed Drake desktop importer inputs and the ATX 2025
+  package suite (not installed on the build PC). integrations/lacerte: 270 ok, 138 FAIL - NOT PASSED (Lacerte is not
+  installed on the build PC, and the local backend checkout differs from the pinned schema producer); identical counts
+  to v0.2.96, and integrations/lacerte is byte-identical to v0.2.96.
+- Converter check: all 54 TY2026 2026Test1 exports convert and pass the app's plan check (4,642 writes, 0 errors).
+- Native ProSeries checks (synthetic copies only: every SSN replaced, separate test clients in the 2026Test1 firm,
+  nothing filed or e-filed): 12 returns sent as new clients through the app's Send code, all saved, reopened and every
+  written value read back (30 to 281 values each, every dependent ProSeries output recomputed); update sends to an
+  existing client added the missing forms and filled them (#876: Schedule C ×2, Form 6781, 1099-B worksheets ×4, 178
+  values; #891: W-2 copy 4 and Form 1098 ×2, 156 values; #904: K-1 Partner ×8 and K-1 S Corp ×4, 220 values; #320:
+  K-1 S Corp ×2 and 1099-B, 72 values).
+- Packaged payload: compared file by file with the published v0.2.96 installer payload: 31 differences, every one
+  reviewed (UI assets, the app archive, ProSeries code/lib/converter files and the 1040 profile/proof). No binding or proven
+  copy lost: all 1,817 v0.2.96 1040 bindings are present unchanged, 1,825 after. Business profiles byte-identical.
+- Installation: silent current-user install of the published v0.2.96 then 0.2.97 over it (both exit 0); 2,909
+  installed files equal the build; the installed 0.2.97 opened the signed-in Returns page with the new UI, version 0.2.97
+  and the same ProSeries offer (1040, 1120-S, 1065, 1120 for TY2025 and TY2026). A live Send from the installed app was not
+  run: testing is limited to synthetic copies, and the installed app sends real returns.
+
+### Upgrade steps
+
+- None. Install over v0.2.96 or let the app update itself. Close ProSeries returns opened by an earlier failed send if
+  ProSeries still shows them.
+
+### Known limitations
+
+- Values still listed under "Enter by hand in ProSeries" are those without a proven ProSeries destination (for example
+  rental property depreciation, Form 1116, Form 8962, Form 2441 providers, digital-asset boxes) or with missing or
+  conflicting data in the UpTax export; the app never guesses them.
+- A married-filing-jointly return whose export lacks the spouse's name or SSN is refused before ProSeries is touched
+  (NEW_CLIENT_FILING_STATUS_REQUIRED).
+- A Form 1098 whose box 7 (main home) is not checked is not deducted by ProSeries; the loan use is left for the preparer.
+- Forms that cannot yet be added to an existing client (for example dependent or payer-row worksheets) are listed for
+  hand entry with the form to add.
+- Lacerte suites in `run-tests.sh` need a Lacerte installation and backend pins not present on the release machine; they
+  did not run (as for v0.2.96). Lacerte code is unchanged from v0.2.96.
+
 ## v0.2.96 - 2026-12-17 (Published)
 
 Previous production release: v0.2.95 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.95)
