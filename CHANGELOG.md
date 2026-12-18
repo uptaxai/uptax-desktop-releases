@@ -1,3 +1,97 @@
+## v0.2.98 - 2026-12-18 (Published)
+
+Previous production release: v0.2.97 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.97)
+Source: https://github.com/uptaxai/uptax-integrations, baseline 12c154bbbf25743356faef87c47705cfaa71bde8, candidate a24612d14a68431fd09b8c1bfd2a3f1350309137
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.98
+Published as Latest on 2026-12-18 at the user's direction with the source-tests gate check recorded as failed (Lacerte suites need a Lacerte install and the pinned backend, not present on the build PC; Lacerte code unchanged from v0.2.97). Published assets downloaded and verified byte-identical to the tested build.
+
+Candidate v0.2.98, source: a24612d14a68431fd09b8c1bfd2a3f1350309137 (uptax-integrations branch release/desktop-0.2.98; the installer is built from this exact commit). Bundled UI: uptax-frontend 1b2e716e8c50c1ababc13a215dd5bdf3f27a4f60 (branch release/desktop-0.2.98-ui). Previous production: v0.2.97 (release id 487647657, source 12c154bbbf25743356faef87c47705cfaa71bde8). Installer SHA-256 93163f79618019b895659522370a2b0b59119780ac68f1a23a46728ea9e56139.
+
+Previous production: **v0.2.97** (published 2026-12-18, source `12c154bbbf25743356faef87c47705cfaa71bde8`; installer
+`UpTax-Setup-0.2.97.exe`, SHA-256 `78a7af659700b36eb21ba03145e9e487f4572b535aebc9b46d0a3f1626d94874`). This release contains
+that commit; the published v0.2.97 installer payload is the preservation baseline (`desktop/electron-builder.release-0298.cjs`).
+Everything in v0.2.97 ships unchanged except the ProSeries TY2026 Form 1040 changes and the bundled UI below. The final
+candidate source SHA goes in the release notes.
+
+### Fixed
+
+- **A return that sent on one PC stopped on another.** On a PC where the client already existed, Send updated it; on a PC
+  where it did not, the new-client path refused a stated married-filing-jointly or -separately return whose UpTax export
+  lacks the spouse's name or SSN (2026Test1 "Copy of return 336"). Such a return is now created with its filing status;
+  the spouse is listed for hand entry and spouse-owned values stay held. Proven in ProSeries 2026.06.13 on synthetic
+  copies of four such returns, as new clients and as updates, every planned value verified.
+- **Step 3 (Write return file) on slower PCs or network data folders.** Creating a client waited a fixed 3 seconds after
+  each save and read the file once; it now waits until ProSeries has finished writing it. The other create-step waits
+  (new return open, close, dialogs, open) allow three times longer; a fast PC waits exactly as before.
+- **A new client's filing status could fail on a timing race** ("the filing status box is not the focused cell", seen once
+  on a synthetic head-of-household client): ProSeries moves focus to the box a moment after it is selected, and the check
+  read it once. It now waits up to 5 seconds for the same exact condition, selects the box once more if needed, and a
+  failure says which part failed.
+- **A failed new-client create blocked every later Send on that PC** ("return open") until someone closed ProSeries'
+  blank client by hand. The failed create now closes its own new client without saving (only that file).
+- **Stops now say why.** When ProSeries shows a dialog Send does not recognise (or another provider reason), the result
+  shows "ProSeries detail: ..." with the reason, for example the dialog's title, instead of only a generic message.
+- **An existing client saved with a different filing status** now says so plainly instead of "readback incomplete".
+- **Values that were neither entered nor listed are now listed for the preparer:** K-1 distributions in excess of basis,
+  held Schedule C cost-list rows, the ESPP basis adjustment, W-2s UpTax did not count, unpaired property-tax bills,
+  Schedule 1 line 8z other income, mortgage interest without a Form 1098 (Schedule A line 8b), and UpTax's open questions
+  and assumptions (Form 5329 excess, medical overlap, SE health insurance, W-2c zero boxes, crypto basis, Schedule E notes).
+  They had been labelled as figures ProSeries calculates. Prior-year facts UpTax marks "unknown" are listed as such.
+- The send result with items for the preparer showed a bare "9" on the last step; all nine steps now show as done.
+
+### Added
+
+- **Fewer hand-entry items where the value is already in ProSeries.** A row becomes a check only when it exactly restates
+  values written and verified: dates of birth and age 65, brokerage capital-gain summaries, mortgage lender rows,
+  charity lines, the no-Form-1116 foreign tax credit, Schedule D detail, K-1 step rows, Form 2210 line 38, QBI answers,
+  rental and Schedule C summaries, the digital-asset answer when the preparer stated it, prior-year facts when written.
+- **New writes on already-proven ProSeries cells:** Form 7203 copy 1 under a written K-1, Schedule C detail and QBI answer
+  on copy 1, the first two rental properties of a three-property return.
+- **Every export key now has a decision** (written, check, held or data gap); a registry test fails the build when the
+  backend adds a key the converter does not know.
+- Items that are not part of a federal send now say so (state returns, paid-preparer details from firm setup, the
+  prior-year AGI used only for e-file signing) instead of "enter by hand".
+
+### Changed or removed
+
+- Bundled UI: uptax-frontend `release/desktop-0.2.98-ui` (`1b2e716e`) = v0.2.97's UI (`4dcc3e55`) plus the all-steps-done
+  display.
+- ProSeries TY2026 profiles unchanged from v0.2.97 (1040 1,825; 1120-S 218; 1065 310; 1120 222 verified).
+- Removed: none. No form, tax year or tax-software support removed. Lacerte, Drake, ProConnect and CCH code unchanged.
+
+### Preservation and validation
+
+- Source: `12c154bbb` (v0.2.97) is an ancestor of the candidate; the whole diff (26 source files under `desktop/` and
+  `integrations/pro series/`, plus this changelog) was reviewed, each change also by an independent check pass.
+- Tests: ProSeries JavaScript 915 (907 pass, 8 skipped, 0 fail); desktop 570 pass, 0 fail; ProSeries PowerShell suites
+  35/35 files pass; uptax-frontend Send dialog browser test passes.
+- Converter: all 54 TY2026 2026Test1 exports and 42 synthetic rare-case exports convert and pass the app's plan check
+  (4,687 and 3,262 writes, 0 errors). Hand-entry items across the 53 returns: 2,425 in v0.2.97, 1,953 now, after values
+  that had been hidden were added back to the list.
+- Native ProSeries checks (synthetic copies only, every SSN and EIN replaced, nothing filed): five sends of the release code,
+  all values verified after reopening with no failed output: a 181-value return with forms added (Form 1040 lines 20/20
+  equal), a joint return with no spouse as a new client and as an update (76/76), two S-corporation K-1s with Form 7203
+  (76/76), a head-of-household new client (69/69).
+- Packaged payload: 25 differences from v0.2.97, all reviewed; no value removed; every ProSeries profile byte-identical.
+- Installation: v0.2.97 then 0.2.98 installed over it (both exit 0), 2,913 files equal to the build; the installed app
+  started on a fresh profile (as on a new PC) as version 0.2.98 with the new UI and the same ProSeries offer.
+
+### Upgrade steps
+
+- None. Install over v0.2.97 or let the app update itself.
+
+### Known limitations
+
+- Qualifying surviving spouse cannot yet be created as a new ProSeries client (works when the client exists).
+- Send looks for ProSeries in `C:\ProWin26` only, and on a terminal server with several ProSeries sessions it stops as
+  ambiguous.
+- New writes waiting for their native proof stay hand-entry items: Form 7203 copy 2, the second Schedule C's QBI answer,
+  the third rental property, the W-2 spouse box on updates, Schedule B Part III answers, the 1098 loan use.
+- W-2 box 14 amounts stay hand entry (UpTax does not classify them); dependents on an existing client stay hand entry.
+- The full new-client/update matrix in every ProSeries state was not run for this release (owner decision 2026-12-18);
+  2-3 synthetic sends of the release build were.
+- Lacerte suites in `run-tests.sh` need a Lacerte installation and backend pins not present on the release machine.
+
 ## v0.2.97 - 2026-12-18 (Published)
 
 Previous production release: v0.2.96 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.96)
