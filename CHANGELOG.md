@@ -1,3 +1,62 @@
+## v0.2.100 - 2026-12-19 (Published)
+
+Previous production release: v0.2.99 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.99)
+Source: https://github.com/uptaxai/uptax-integrations, baseline 62078df2e7b89736563b7a0335b48aef95515cac, candidate 8f7ee1b97e805c1ef9a74ca56244cdc4e04497b3
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.100
+Published as Latest on 2026-12-19 at the user's direction after the release gate passed (all checks passed). Draft assets verified byte-identical to the tested build by GitHub's SHA-256 digests; the public latest.yml matches.
+
+Candidate v0.2.100, source: 8f7ee1b97e805c1ef9a74ca56244cdc4e04497b3 (uptax-integrations branch release/desktop-0.2.98). Bundled UI: uptax-frontend b7448a4e38ae52e19d6959688c054266858f7f30 (unchanged from v0.2.99). Previous production: v0.2.99 (release id 489129497, source 62078df2e7b89736563b7a0335b48aef95515cac). Installer SHA-256 8a020d44c3a3236a40d091810431adc3db5ca44ee1feab9b8b6c9f02d098356f.
+
+Previous production: **v0.2.99** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.99, published
+2026-12-19, source `62078df2e7b89736563b7a0335b48aef95515cac`; installer `UpTax-Setup-0.2.99.exe`, SHA-256
+`0020595768fff70084f9f560288ee3700c7218dcebaf3c469a654c668ae6e8d9`). This release contains that commit (branch
+release/desktop-0.2.98); the published v0.2.99 installer payload is the preservation baseline
+(`desktop/electron-builder.release-02100.cjs`). The final candidate source SHA goes in the release notes. Bundled UI:
+unchanged from v0.2.99 (uptax-frontend `b7448a4e`, rebuilt clean).
+
+### Added
+
+- **Send to TaxWise in TaxWise's Training user.** Training accepts only practice SSNs and EINs ending in the office
+  EFIN. When TaxWise is signed in as Training, Send now uses practice numbers by itself (each real number gets its own
+  stable practice number, valid as an SSN and as an EIN), so a real return can be tested there; the preparer is told
+  that practice numbers were used. With any other TaxWise user the real numbers are sent, as before.
+
+### Fixed
+
+- **Send to TaxWise from Training with a real SSN waited 2 minutes** and reported "did not open the return in time"
+  (TaxWise: "SSN IN TRAINING MODE: SSNs must contain your EFIN"), leaving the import file behind. It now uses practice
+  numbers (above); if TaxWise still shows that message, the send stops at once with the reason and removes the file.
+- **Form 1120-S sends could stop at the Enter EIN box** ("The EIN did not go into both fields"): TaxWise recreates the
+  re-key field after the EIN is typed and the old one read empty. The fields are looked up again and the EIN is typed
+  in one go.
+- A practice EIN could start with a prefix the IRS does not issue (89), which TaxWise refused on Schedule C.
+
+### Changed or removed
+
+- Removed: none. Only Send to TaxWise changed (`integrations/taxwise`: converter, Training detection, import script;
+  `desktop/package.json` ships `tools/taxwise-session.ps1`). Every other provider, mapping, ProSeries profile, the UI
+  and the updater ship as in v0.2.99.
+
+### Preservation and validation
+
+- Source: `62078df2e` (v0.2.99) is an ancestor; the diff touches only `integrations/taxwise`, the desktop package
+  version and resource list, the release profile and this changelog.
+- Payload compared with the published v0.2.99 installer (both extracted the same way); every difference reviewed.
+- Tests: integrations/taxwise suites (incl. new training-ids), desktop TaxWise tests and `npm test`.
+- Live (installed 0.2.99 with these TaxWise files, TaxWise Training user, no test settings): Ruben Vazquez 1040 79
+  entries and Aloha Foods 1120-S 74 values imported, none refused, as new and as replaced returns.
+
+### Upgrade steps
+
+- None. Install over v0.2.99 or let the app update itself.
+
+### Known limitations
+
+- Real client numbers need a TaxWise preparer user; Admin cannot create returns (TaxWise 257).
+- 1120-S: TaxWise flags required boxes the UpTax return leaves empty (state of incorporation, accounting method,
+  business activity, officer compensation, K-1 shareholder TIN); the e-file question is left to the preparer.
+- The ProSeries TSJ Indicators and administrator-rights fixes of the unpublished first 0.2.99 draft are still not included.
+
 ## v0.2.99 - 2026-12-19 (Published)
 
 Previous production release: v0.2.98 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.98)
