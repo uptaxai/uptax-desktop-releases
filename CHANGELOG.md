@@ -1,3 +1,73 @@
+## v0.2.99 - 2026-12-19 (Published)
+
+Previous production release: v0.2.98 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.98)
+Source: https://github.com/uptaxai/uptax-integrations, baseline a24612d14a68431fd09b8c1bfd2a3f1350309137, candidate 62078df2e7b89736563b7a0335b48aef95515cac
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.99
+Published as Latest on 2026-12-19 at the user's direction after the release gate passed (all checks passed; ProSeries JS failures identical on the v0.2.98 source, run-tests.sh not run for unchanged areas by owner decision). Draft assets verified byte-identical to the tested build by GitHub's SHA-256 digests; the public latest.yml matches. The earlier unpublished 0.2.99 draft (ProSeries TSJ fixes) was removed and backed up by the publisher; its changes are not in this release.
+
+Candidate v0.2.99, source: 62078df2e7b89736563b7a0335b48aef95515cac (uptax-integrations branch release/desktop-0.2.98). Bundled UI: uptax-frontend b7448a4e38ae52e19d6959688c054266858f7f30 (branch release/desktop-0.2.98-ui). Previous production: v0.2.98 (release id 487869869, source a24612d14a68431fd09b8c1bfd2a3f1350309137). Installer SHA-256 0020595768fff70084f9f560288ee3700c7218dcebaf3c469a654c668ae6e8d9.
+
+Previous production: **v0.2.98** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.98, published
+2026-12-18, source `a24612d14a68431fd09b8c1bfd2a3f1350309137`; installer `UpTax-Setup-0.2.98.exe`, SHA-256
+`93163f79618019b895659522370a2b0b59119780ac68f1a23a46728ea9e56139`). This release contains that commit (branch
+release/desktop-0.2.98); the published v0.2.98 installer payload is the preservation baseline
+(`desktop/electron-builder.release-0299.cjs`). The final candidate source SHA goes in the release notes. Bundled UI:
+uptax-frontend release/desktop-0.2.98-ui `b7448a4e` (the v0.2.98 UI `1b2e716e` plus the Send to TaxWise commits).
+It supersedes the earlier unpublished 0.2.99 draft (branch release/desktop-0.2.99, ProSeries TSJ fixes), whose changes
+are not in this release.
+
+### Added
+
+- **Send to TaxWise (TaxWise / Sigma Tax Pro 2025 desktop), Form 1040 and Form 1120-S, tax year 2025.** Offered when
+  `C:\UTS25\TWW25.exe` and its IMPORT folder exist (Export page, return header More menu). UpTax writes TaxWise's
+  encrypted import file (TaxWise's own encryptor, loaded from the install) and opens the return in the running TaxWise
+  unattended: TaxWise is switched to the package the return needs, a new return is started for the SSN or EIN, or an
+  existing one is backed up (`%LOCALAPPDATA%\UpTax\TaxWise\Backups`), moved to TaxWise's ReturnBin and replaced. A
+  1040 file is offered by TaxWise when the return starts; a 1120-S file is loaded with File > Import > Import Return
+  Data. Known TaxWise questions get fixed answers, a billing question is always declined, any other box stops the send
+  with a screenshot. Values TaxWise refused (its import log) and items to enter by hand are listed. A five-step dialog
+  (prepare, import file, return, load, finish) shows progress. Nothing is e-filed or transmitted.
+- 1120-S values come from the Sigma Tax Pro 1120-S mapping (PR #439: 1,292 keys disposed, 195 write, 409 check, 169
+  manual, 519 skip). The typing route of PR #443 stays available only with `UPTAX_TAXWISE_1120S_ROUTE=typing`.
+
+### Fixed
+
+- Return header More menu: it opened under the page's sticky table headers (a table header hid "Send to ATX"); it now
+  opens above them.
+
+### Changed or removed
+
+- Removed: none. Every TY2025/TY2026 ProSeries profile, proof and template, the Drake importer, the CCH profile, the ATX
+  templates and the updater feed ship byte-identical to 0.2.98. Lacerte, Drake, ATX, ProSeries and CCH code unchanged.
+- New form/year support: TaxWise 2025, Form 1040 and Form 1120-S. No other provider's coverage changed.
+
+### Preservation and validation
+
+- Source: `a24612d14` (v0.2.98) is an ancestor; the diff touches only Send to TaxWise (`integrations/taxwise`,
+  `integrations/sigmataxpro`, `extensions/olt-pro-tax` packaging, desktop wiring), the version and this changelog.
+- Payload compared with the published v0.2.98 installer (both extracted the same way): 49 differences, each reviewed;
+  the only removals are content-hashed UI files replaced by the rebuilt UI; no removed JSON leaves; every v0.2.98 bridge
+  file still ships.
+- Tests: desktop `npm test` 597 (591 pass, 6 skipped, 0 fail); updater window check passes; integrations/taxwise and
+  integrations/sigmataxpro (23/23) pass. ProSeries JavaScript: the same 33 tests fail on the v0.2.98 source and on this
+  candidate on the build PC (they need private evidence files it lacks); `./run-tests.sh` and other suites for
+  unchanged areas were not run (owner decision 2026-12-19).
+- Install/update: published v0.2.98 installed, this build installed over it, installed files equal the build, launched
+  (bundled UI, bridge 0.2.99, every provider offered, Send to TaxWise on 1040 and 1120-S).
+- Live (TaxWise Training user, desktop test builds): Form 1040 and Form 1120-S sends, new and replaced returns.
+
+### Upgrade steps
+
+- None. Install over v0.2.98 or let the app update itself.
+
+### Known limitations
+
+- The TaxWise Admin user cannot create returns (TaxWise 257): send while signed in as a preparer user.
+- 1120-S: TaxWise flags required boxes the UpTax return leaves empty (state of incorporation, accounting method,
+  business activity, officer compensation, K-1 shareholder TIN); the e-file question is left to the preparer.
+- 1120-S prompts proven live: 663 (replace) only; other known TaxWise questions are handled as for 1040.
+- The ProSeries TSJ Indicators and administrator-rights fixes of the unpublished 0.2.99 draft are not included.
+
 ## v0.2.98 - 2026-12-18 (Published)
 
 Previous production release: v0.2.97 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.97)
