@@ -1,3 +1,66 @@
+## v0.2.103 - 2026-12-21 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.103
+Published as Latest on 2026-12-21 at the user's direction after the release gate passed. Draft and published assets verified byte-identical to the tested build (EXE SHA-256 8f91eabdbaabc006b8dba75dd8ddd5fc1631757cb63e406107aa395427ee06b3); the public latest.yml matches.
+
+
+Previous production release: **v0.2.102** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.102, release id 491305509)
+Source: https://github.com/uptaxai/uptax-integrations, baseline `7e620e538b051c75432a32a834652a9288ae76e0`, candidate
+`036165875e6c1f6720f0b478e45c4add6e3a6b60` (master, merge of PR #466). Installer SHA-256
+`8f91eabdbaabc006b8dba75dd8ddd5fc1631757cb63e406107aa395427ee06b3`. Bundled UI unchanged from v0.2.102 (uptax-frontend `48bff341`).
+
+This release adds the Drake 2026 converter/importer on top of 0.2.102. Everything else ships byte-identical to 0.2.102.
+
+### Added
+
+- **Send to Drake for TY2026** (Drake 2026): Form 1040, 1120-S, 1120 and 1065 exports map to Drake 2026 screens. Every
+  source value is written and read back from the saved Drake file, held with a reason, or reported as missing from the
+  UpTax data or not a Drake input (nothing unaccounted).
+- **Drake result popup** in the middle of the screen, in the same format as ProSeries and Lacerte: filled and read back,
+  filled with a note, needs you in Drake, missing from UpTax, not a Drake input.
+- **Pay-per-return guard.** UpTax answers No to Drake's pay-per-return prompt; before a send could create a new Drake
+  client that would use a credit, UpTax asks "Use a Drake pay-per-return credit?" with Cancel as the default.
+
+### Fixed
+
+- **Drake text boxes no longer get mid-word cuts or line breaks.** Values are fitted on one line (line breaks become
+  ", ", USPS street abbreviations, names shortened at a word boundary) with a note when shortened; e.g. 1098 lender
+  names/addresses and broker names/streets. 27 more Form 8949 rows now land on a large brokerage return.
+- **A newly created Drake 2026 client could not be closed** (`DRAKE_NEW_CLIENT_CLOSE_REQUIRED`).
+
+### Changed or removed
+
+- Removed: none. Only the Drake importer (`resources/importer/app`: UpTaxImporter.dll, UpTax.DrakeImporter.Core.dll/.pdb)
+  and the desktop app's Drake popup/bridge files changed. ProSeries, Lacerte, ATX, CCH, CrossLink, TaxWise, the bundled
+  UI, the .NET runtime and the updater feed ship as in v0.2.102.
+
+### Preservation and validation
+
+- Source: baseline is an ancestor of the candidate; the complete diff (136 files, 0 deleted) is PR #466 only, limited to
+  `integrations/drake` and the desktop Drake popup/bridge, version and build config.
+- Packaged payload vs. the published v0.2.102 installer (both extracted the same way, `verify-release.mjs` inventories):
+  15 differences (UpTax.exe and app.asar for the version/app files, 9 desktop Drake files, 3 importer files), 0 removed
+  files, 0 removed JSON leaves. Packaged-asset check passes; all ProSeries/CCH profile hashes equal v0.2.102.
+- Tests: `run-tests.sh` on candidate and on the 0.2.102 source on the same PC: the same 172 suites fail on both (Python,
+  Lacerte, ATX and Drake 2025 not installed there); the candidate adds 3 passing desktop Drake suites. Desktop `node --test`
+  661 pass / 0 fail. Drake .NET: 131 pass, 5 need the licensed Drake 2025 runtime (not on this PC).
+- Installed app on Windows: published 0.2.102 upgraded in place to this installer, app starts. Send to Drake of
+  synthetic test copies to free Drake practice clients (no pay-per-return credit used): 1040 returns with 732 and 121
+  fields written and read back, 0 unaccounted; on screen 0 mismatches, Form 8949 48 of 48 rows.
+- Not tested: auto-update download from 0.2.102 through the public feed (verified after publication); business returns
+  (1120-S/1120/1065) sent from the app into Drake (converter tests with synthetic fixtures only); e-file.
+
+### Upgrade steps
+
+- None. Installs over 0.2.102; the app offers the update automatically.
+
+### Known limitations
+
+- Drake 2026 Schedule A (screen 301) is "Release Pending" in Drake; those values are held and listed in the popup.
+- Values missing from the UpTax export (e.g. blank paid-preparer fields, corrected 1099-B rows, printed sales without
+  calculated rows) are listed as "Missing from UpTax" / "Needs you in Drake" and not written.
+- Drake is pay-per-return: a send that would create a new Drake client asks before using a credit.
+
 ## v0.2.100 - 2026-12-19 (Published)
 
 Previous production release: v0.2.99 (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.99)
