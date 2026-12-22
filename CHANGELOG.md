@@ -1,3 +1,78 @@
+## v0.2.104 - 2026-12-22 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.104
+Published as Latest on 2026-12-22 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft and published assets verified byte-identical to the tested build (EXE SHA-256
+46a4ee54b638339e751eb6360777e1c94ba0d5345142c1b1655dd7d669186828); the public latest.yml matches.
+
+Previous production release: **v0.2.103** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.103, release id 491511138)
+Source: https://github.com/uptaxai/uptax-integrations, baseline `036165875e6c1f6720f0b478e45c4add6e3a6b60`, candidate
+`37a43f5eaefe7d573e996b6a7a59b9f789debc61` (branch `release/desktop-0.2.104`). Installer SHA-256
+`46a4ee54b638339e751eb6360777e1c94ba0d5345142c1b1655dd7d669186828`. Bundled UI rebuilt from uptax-frontend `470e22a9`
+(the 0.2.103 UI `48bff341` plus the Send to CrossLink dialog stages).
+
+This release adds the CrossLink 2027 file import on top of 0.2.103. Everything else ships byte-identical to 0.2.103.
+
+### Added
+
+- **Send to CrossLink by file import** (Form 1040, tax year 2026, CrossLink 2027). UpTax checks that CrossLink is open and signed in,
+  brings it to the front, writes the return straight into CrossLink's live 1040 Returns list with CrossLink's own record writer
+  (no typing into CrossLink's screens), then opens the new return so CrossLink calculates it, and shows the calculated result.
+  About 15 seconds a return. Nothing is saved, transmitted, queued or e-filed: the return stays open and unsaved (ProForma) for review.
+  A return with the same SSN and filing status is replaced.
+- **Send to CrossLink dialog stages:** Prepare return, Check CrossLink, Add to CrossLink, Open and calculate.
+- **Review notes** for differences CrossLink 2027.001 cannot reproduce and for data UpTax does not hold.
+
+### Fixed
+
+- CrossLink calculates an imported return on first open as if every value had been typed.
+- Schedule A line 8a kept only one of several Forms 1098: each 1098 has its own row; UpTax's Pub 936 $750,000 limit is applied per
+  loan; a 1098 linked to a rental property stays on Schedule E.
+- K-1 income was missing from Schedule 1 line 5: Schedule E page 2 is attached.
+- The 1099-INT bond premium was subtracted twice from interest.
+- Form 1116 was blanked and hidden by CrossLink: 1099-DIV foreign tax now reaches Form 1116 with a country ("OC" when UpTax has none,
+  with a review note), the passive category, UpTax's foreign share of boxes 1a and 1b and lines 3a, 3d and 3e.
+- QBI deduction missing when a Schedule C has no business description (a flagged placeholder lets CrossLink compute it).
+
+### Changed or removed
+
+- Send to CrossLink writes the **live** 1040 Returns list (previously it typed into a Training return). The previous screen driver
+  remains available with `UPTAX_CROSSLINK_METHOD=screen`.
+- Send to CrossLink needs CrossLink 2027 open and signed in; it never types into CrossLink's sign-in boxes and stops with a message
+  when CrossLink asks for a sign-in, shows a message box, or another return with unsaved changes is open.
+- No change to Drake, ProSeries, Lacerte, CCH, ATX or TaxWise behaviour, mappings or bundled files.
+
+### Preservation and validation
+
+- Source: the 0.2.103 source commit is an ancestor of the candidate; the complete diff (desktop CrossLink import and preload progress
+  table, CrossLink converter / file import / driver, tests, version, release profile, changelog) was reviewed: no removals, reverts or
+  changes outside CrossLink.
+- Packaged payload vs. the published 0.2.103 installer: 23 differences, all reviewed (UpTax.exe and app.asar rebuilt; the desktop
+  CrossLink import, package version and preload; 3 changed and 7 added CrossLink bridge files; the rebuilt UI bundle, whose two
+  renamed chunks are identical apart from chunk names). Every other file, including all Drake, ProSeries, Lacerte, CCH, ATX and TaxWise
+  mappings and bridges and the importer, is byte-identical to 0.2.103.
+- Tests: desktop `npm test` 664 passed, 0 failed, 6 skipped; CrossLink `node --test` 58/58; release tools 19/19; `npm run release:check`
+  passed; `npm run test:updates:windows` passed. `./run-tests.sh`: 557 suites passed, every suite this release touches passed;
+  174 suites outside this release could not run here (no Python, Lacerte not installed, producer checkouts not configured) and were
+  skipped as irrelevant to this release. They are not counted as passes.
+- Install/update: on the release operator's machine the published 0.2.103 installed and opened; the 0.2.104 installer upgraded it in
+  place (one installation, version 0.2.104, installed files equal to the built payload) and opened with no update prompt. An end-to-end
+  automatic update from an HTTPS staging feed was not performed; the updater and installer settings are unchanged from 0.2.103.
+- CrossLink 2027.001: four synthetic/test-firm returns sent through the desktop code path into the live list and calculated by CrossLink.
+
+### Upgrade steps
+
+- None. CrossLink users keep CrossLink 2027 open and signed in while sending.
+
+### Known limitations
+
+- Imported returns are owned by a fixed CrossLink user unless `UPTAX_CROSSLINK_OWNER` / `UPTAX_CROSSLINK_USERID` are set; taking the
+  owner from UpTax is not done yet.
+- The file import assumes CrossLink's database has no encryption key (CrossLink's default); offices that set one are not supported yet.
+- CrossLink 2027.001 differences (review notes added): net investment income tax left out of Schedule 2 line 21; passive rental losses
+  stay unallowed (Form 8582 removed); no 2026 non-itemizer charity deduction; 2025 SALT cap figures and the old 3% itemized
+  limitation; no Form 1116 adjustment exception (line 18); whole-dollar rounding of Form 8949 rows.
+
 ## v0.2.103 - 2026-12-21 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.103
