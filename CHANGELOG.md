@@ -1,3 +1,40 @@
+## v0.2.106 - 2026-12-23 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.106
+Published as Latest on 2026-12-23 at the user's direction after the release gate passed (rerun immediately before promotion).
+Downloaded published assets verified byte-identical to the tested build (EXE SHA-256
+b1fed137f5bd5e5a01dab2d4d3fd38d0e858401d3b246ce154e38fa0b2c4725e).
+
+Previous production release: **v0.2.105** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.105, release id 494448879)
+Source: https://github.com/uptaxai/uptax-integrations, baseline `629360bca7fdcde4971bc2c4983dec5788903207`, candidate `22f3146be910b798a324923d27749ef5ff156665` (branch `release/desktop-0.2.106`). Bundled UI: uptax-frontend `470e22a9`, unchanged.
+
+### Added
+
+- **Send to TaxWise is always offered** (Form 1040 and 1120-S). TaxWise 2025 is found wherever it is installed. When it is not found, the send stops at the first step, says so, and writes nothing.
+
+### Fixed
+
+- **Send to CrossLink finds CrossLink 2027 wherever it is installed**, not only in C:\xlink27 or D:\xlink27.
+
+### Changed or removed
+
+- None removed. No mapping, form or tax-year coverage changed.
+
+### Preservation and validation
+
+- The published 0.2.105 source is an ancestor of the candidate. Compared with the published 0.2.105 installer, only the executable, the app archive (main process, package file, two TaxWise libraries) and two CrossLink file-import scripts differ; every other file, including the bundled UI, importer and all mappings, is identical.
+- Passed: desktop tests (673 of 679, 6 skipped), CrossLink 65, TaxWise 18, release gate 19, packaged-asset and updater-window checks, and install of 0.2.105 followed by an upgrade to this build with the app opened and closed.
+- ./run-tests.sh: 580 suites passed, 152 failed. 141 of the failures were rerun on the published 0.2.105 source and fail there too; the other 11 are Python suites (10 Drake Online, 1 CCH metadata discovery) that cannot run without Python, in code this release does not change. They are recorded as skipped at the release owner's direction, not as passes.
+- Not performed: a send to TaxWise or CrossLink with this build.
+
+### Upgrade steps
+
+- Existing installations receive this release through the update prompt: choose Download update, then Install and reopen.
+
+### Known limitations
+
+- A full send to a TaxWise or CrossLink installation outside the usual folder has not been tried.
+
 ## v0.2.104 - 2026-12-22 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.104
