@@ -1,3 +1,159 @@
+## v0.2.112 - 2026-12-25 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.112
+Published as Latest on 2026-12-25 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft assets verified byte-identical to the tested build (EXE SHA-256
+e2555b53cb8373d08082977ea940e10da449d7ba280bdfab929147e00ac9e39c).
+
+Previous production release: **v0.2.109** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.109, source
+`7efe5d8effae148947fdc8fe91fdf89f089df570`, installer SHA-256 `24e4dfb9c0064f6b2f42849042db0032e5252ab6d4c1693e37b1c1401c7b2cb5`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.112-drakefacts`, baseline
+`7efe5d8effae148947fdc8fe91fdf89f089df570`; candidate `bcad10cf6255c1b509f1a63b6bfb3a4ebec41702`. This release contains the whole of 0.2.109 and of the local builds
+0.2.110 and 0.2.111, which were never published. All changes are for Drake; Form 1040, tax year 2026. Built with
+`desktop/electron-builder.release-02112.cjs`.
+
+**Update recommended:** with the UpTax files of 2026-12-24 and later, 0.2.109 can leave out interest that UpTax counts.
+
+### Added
+
+- Schedule A line 5a: UpTax's choice of income tax or sales tax and its sales tax amount are entered on screen A, so Drake no longer uses
+  its own table. The card says when UpTax's table is not final. (36e15ede4, b505baba5, cc2f8027b)
+- Dates of death, a foreign address, the apartment number and a citizenship answer that UpTax states are entered on screen 1. (c373665dd,
+  8446a11f8)
+- A dependent's student and disability marks, middle name and suffix are entered. A dependent who did not live in the U.S. or paid their
+  own support is named. (561405277)
+- The owner of a held Form 5498-SA is asked. (5cc9dd932)
+- The card names a stock option exercise (Form 3921) that UpTax holds out of the alternative minimum tax, with its amount. (16539938d)
+- The card names the self-employment earnings of a partnership K-1 when Drake does not take off the section 179 deduction as UpTax does.
+  (f653c2190, 53fc87322)
+- While UpTax calculates, the progress card says that you may keep working. The hour it names is for one wait, not for the whole send.
+  (667f907a1, 57739b211)
+- The send waits up to an hour while UpTax calculates, with a Stop waiting button. (667f907a1)
+- A Schedule C that is a specified service business is marked in Drake. (fb1ce2b54)
+- The owner of a held statement is asked although its original is not in the file, and the answer enters the statement. (e7acc71cd,
+  efbc7cd25)
+- Interest that UpTax counts twice is named. (259da0fbf)
+- The pop-up asks for estimated tax payments, last year's overpayment applied to this year and losses carried into the year when UpTax
+  has none and an amount is likely. (7c79b61d8, 512cb7444, 204424bb2, dd69904fa, 19ca57e4f)
+- The SSN question shows what the documents print, and the stop after a wrong SSN says so. (9d608daa6)
+- A Form 1095-A for part of the year, with an empty monthly cell or with annual totals only is entered. An empty cell is named with its
+  effect. (d6dd4f990, 41faaeb68, 73f56ac14)
+- The final card names what Drake 2026 does not calculate yet when the amount accounts for the difference: the 0.5% floor for gifts, the
+  limit on itemized deductions in the top bracket, a net operating loss, the state tax of Form 8960, the 6% tax on excess HSA
+  contributions and the minimum QBI deduction. (387c80089, 246712e43, e64f7c562, 9decc5256, 8ff6ce488, e3f7ee41f)
+- The final card names what UpTax may count twice, what UpTax did not calculate and differences that come from cents. (6bf53d612,
+  e5f0add26, 1fb460a3d, ca2237500, 9d513e571, d2ca755bf, c4b938de8, f36f1da64)
+- Questions put off in UpTax are asked at the send. (289f73266)
+
+### Fixed
+
+- A care provider whose statement prints no tax ID is entered once, also after the tax ID is added in UpTax. (39aca705e)
+- A partnership K-1 whose document has no name is entered once. Before, its interest could be entered twice. (11fdfbedc)
+- Child care costs are entered before the employer's part of W-2 box 10, which has its own box. Care that the employer paid in full, or
+  that was not paid, is named, and the entered care is compared with Form 2441 line 16. (302ce6da8, c5e78d963, 9701727ca)
+- Second send, child care: the employer's part of an earlier send is replaced when UpTax states there is none. Saved care that this send
+  does not have is kept and named first on the card. (2011c956b, a9bf15273)
+- Second send, Form 1095-A: months and totals in Drake that UpTax does not have are kept and named first on the card. The saved policy is
+  found whatever the case of its letters. (cfe607cfd, 1d34e8f7f, 8c062384c)
+- Second send, Schedule A line 5a: a saved choice of income tax or sales tax is kept and named first when this send makes none.
+  (ce8c04e18, b94eaffeb)
+- Second send, service business: a saved mark is cleared and named when UpTax does not treat the business as one. When UpTax's file does
+  not say, the mark stays and is named. (df2105466)
+- Second send, Form 8960 line 4b: an entry that is exactly the amount of an earlier send is cleared and named when UpTax sends none and
+  the item is not open. Any other saved amount stays and is named. (df2105466, 6a8eb48b8)
+- "One child" keeps every fact of the removed entry, also a full birth date and this year's answers, and later answers of the same window
+  reach the right dependent. A typed number or birth date that tells the two entries apart keeps both. (024a22bca, 64d773019, 5460f6bde,
+  ad67a02fa, 4314caaba, 15aaca690)
+- The work authorization is not asked when UpTax has the answer. An answer that differs from UpTax's is named once. (01ac7272c)
+- A Form 1099-SA offers no joint owner. (5cc9dd932)
+- Differences from $3 that cents do not explain are reported, also with 20 or more broker sales; 0.2.109 reported those only above $6. A
+  difference is not called rounding when an item left out of Drake can be the reason; only amounts UpTax counts as income can be.
+  (c4b938de8, 197ad0c9f, a88539095, 46775d2bb)
+- Only amounts of a held statement are shown as money. The card names the state tax of each K-1 of one entity and the Medicare premiums of
+  a held SSA-1099. (b9e5df99d, 54b568162)
+- Interest of files with UpTax's new source rows is entered again: state fields repeated from a state line, bond premium that Schedule B
+  takes off, a payer without an ID, several printed payers, values written in another form and statements without a row. (00acb9a12,
+  d84e5b384, d1cf9cb0a, 3b5c73df4, fddb8a5ce, 93c74767a, e76fefb2e)
+- A counted 1099 with a blank owner goes to the taxpayer on a return without a spouse. (313d8389a)
+- A file UpTax wrote while it was still calculating is refused. (c78d362df)
+- Lines that do not add up and items that are not entered give their amounts. (4ce8de940, a9a693806, cf7451499, 5fa916e56)
+- A K-1 owner UpTax already has is not asked again, and an unchanged answer starts no recalculation. (840fec2ad)
+- A dependent listed twice is asked once, and dependent answers wait until UpTax has built its view. (17064c59f)
+- The current state of a large return is read while UpTax still shows an older page of it. (72adc29ea)
+- Every form of income that is gone after the answers stops the send. Forms UpTax left out before are named with their amount.
+  (a243042c9, 3fe243171)
+- Broker sales with negative proceeds, an unreadable date, dates that contradict UpTax's holding term or one detail that differs from the
+  statement are entered as UpTax counts them. Counted sales that are not in Drake are named. (6a58d2572, 9a97876e3, 83b7902d9, a594afb9c,
+  4d36817b0)
+- A state and payer state ID printed as one text are entered in their own fields. (f32c94212)
+- The payer address of a 1099-R is entered when only the document has it, also when it ends with a phone number. (dff7abb59, 88a1c9b6e)
+- The premium tax credit uses UpTax's poverty line table, and screen 8962 is marked when the filer can be claimed by someone else.
+  (bf32570d9, 883b4c401)
+- Fewer lines on the card without need: a Form 1040 line only when an amount is not in Drake, and no line for an empty state box.
+  (420f41c5c, 58aee0721)
+- The loss-year question says that Drake 2026 does not deduct losses of 2018 or later yet. (1497e3942)
+- Entered now: broker lines without a sale date, short-term collectibles, the rest of a broker total, forms without a payer name, Form
+  6781 with a long broker name, gifts of listed shares, private activity bond amounts of a composite 1099 and foreign wages without an
+  owner. (a4fc5f444, 1dda0d2b3, 4df902abc, ebf68168d, 7e7d201c6, 23c82ae89, 45f3f4fa4, 0fe65a65a)
+- Schedule A takes state tax of box 14 and of a K-1, medical expenses and mortgage interest shared with a home office. (97fbe839d,
+  1f0594508, 83e2aa339)
+- Interest goes to the person UpTax states for a business; each counted 1099-INT, a rent counted as business income and Form 8960 with a
+  passive K-1 follow UpTax. (711cde7dc, edee11b78, 817108ec6, 609f8686c)
+- A repeated state withholding of 0 no longer holds the interest of a composite 1099. K-1 capital gains already in Drake are not asked
+  again. (22eef0a2f, fdd6da443, 102d94044)
+- The cost of child care reaches the child's entry in Drake, so the credit is no longer lost; a cost that cannot be placed is named.
+  (c1bdec34a)
+- One line per broker statement instead of one per sale or subtotal; corrected, equal and duplicate statements are named. (b0db07dbe,
+  6a4835052, 8551e4b51, 74b51fc3a, 8e63e9a90, 8618625a9, d2aa0b5b7, e3ebfef1e)
+
+### Changed or removed
+
+- Removed: none. Supported forms and tax years are unchanged.
+- A file UpTax wrote while it was still calculating is now refused; the send waits for the finished one.
+- Not included: 153 newer commits on master that are not in 0.2.109 either.
+- ProSeries, Lacerte, CCH, ATX, TaxWise and CrossLink: no file changed. The bundled UI is the one of 0.2.109.
+
+### Preservation and validation
+
+- The published source of 0.2.109 and the source of the local builds 0.2.110 and 0.2.111 are ancestors of this release.
+- Packaged files against the published 0.2.109: 3,471 before, 3,477 now; 0 missing, 29 changed and 6 added, each with a reviewed reason.
+  The 18 embedded Drake layouts and all ProSeries mapping keys are the same.
+- Importer 9,991 tests: all pass, 92 of them only in a process of their own (Drake 2025 and 2026 files cannot be loaded together); run on
+  `67009f8f1`, whose integrations are identical to this release. Desktop 1,749 tests: 1,743 pass, 5 skipped (they need CCH), 1 fails
+  (Lacerte is not installed on the build PC; known failure, accepted by the owner for this release). One CCH test ("element identity: two separate lookups") was left out. Release tools: 19 of
+  19.
+- 78 returns that UpTax calculated again on 2026-12-25 were planned offline: all 78 are accepted and nothing that 0.2.111 enters is missing.
+- The window checks of the progress card, the missing-facts pop-up, the dependent review and the updater pass on the package, and the
+  packaged app starts.
+- Not run again: the Windows harness with synthetic Drake windows (40 of 40 for 0.2.109) and the ProSeries, TaxWise, CrossLink and Sigma
+  suites (last run for 0.2.108, with one ProSeries failure: two export fields that are not on its list). None of their files changed.
+- Installed over an earlier local build: 3,134 of 3,134 installed files are those of the installer, and the app started twice. The automatic
+  update from 0.2.109 was not tested. The installer is not signed, like 0.2.109.
+- Nine returns were sent to Drake 2026 with the installed app and calculated there. Eight match UpTax on adjusted gross income, taxable
+  income and total tax, apart from whole-dollar rounding; the balance due can differ by Drake's own underpayment penalty. In one the total
+  tax is equal and the adjusted gross income is $2 lower, because a small interest amount of a corrected statement is held.
+
+### Upgrade steps
+
+- None: install over 0.2.109, or let the updater do it.
+
+### Known limitations
+
+- Drake's underpayment penalty (Form 2210) is a few percent lower than UpTax's.
+- No return with a date of death, a foreign address, a citizenship answer, or care paid in full by the employer has been sent to Drake with
+  these changes. They were tested with synthetic files only.
+- Second send: a date of death, "in care of" or apartment number of an earlier send stays in Drake without a note when this send has none.
+- Second send: when the import has to start again, the note on an open Form 8960 line 4b item can say twice that the saved amount was kept.
+- A rental loss can be missing in Drake when the rental has no activity type.
+- UpTax's changes of 2026-12-24 for Puerto Rico wages, section 409A income, household unemployment tax, car loan interest, tips and home
+  day care are not handled yet, so these amounts can differ in Drake.
+- The pop-up does not ask yet about a stock option exercise that UpTax holds; only the card names it.
+- Interest of a statement that is marked corrected can be held out of Drake.
+- Child care that the employer paid, and a second send with changed child care details, are covered by automated tests only.
+- The result card can call a difference of a few dollars rounding although a held item of the same amount is in the list below it.
+- "One child" joins an entry with only an age and one with only a birth year when they are one year apart, without naming it: check the birth date.
+- The limitations of 0.2.109, 0.2.108 and 0.2.107 still apply.
+
 ## v0.2.106 - 2026-12-23 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.106
