@@ -1,3 +1,75 @@
+## v0.2.115 - 2026-12-28 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.115
+Published as Latest on 2026-12-28 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft and published assets verified byte-identical to the tested build (EXE SHA-256
+5745a8a74cae5cdc4f14f82d23b6dfdf6af50cefa162d438af12db702219c319). After publishing, an installed 0.2.114 found the update.
+
+Previous production release: **v0.2.114** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.114, source
+`e0ab5df73cdf4d5c31f3938b022fa36f1a03af0e`, installer SHA-256 `07efbb1ef418aca5e3f9f4e5b1adda07886d8a7b421179a7e6306d3271469c6a`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.115-taxact`, baseline
+`e0ab5df73cdf4d5c31f3938b022fa36f1a03af0e`; candidate `05ec9584cdd9d97288c87b3280351c1daf04502c`. This release contains the whole of
+0.2.114. The only change is Send to TaxAct 2026 Professional, for test returns. Built with
+`desktop/electron-builder.release-02115.cjs`.
+
+### Added
+
+- **Send to TaxAct**, for Form 1040, 1065, 1120 and 1120-S, tax year 2026, on computers with TaxAct 2026 Professional. UpTax creates the
+  return in TaxAct, enters every value, saves it, opens it again and reads every value back. Nothing is filed, printed or signed, and
+  UpTax never types a TaxAct password. (ace868739)
+- **Test returns only in this version:** every client, spouse, partner and officer name must start with ZZ, and tax IDs must be made up (an
+  SSN like 999-99-1234, an EIN like 00-1234567 or 99-9999999). Any other return is refused before TaxAct is touched.
+- The result: green when every value is in, reads back and the totals are equal; orange when the return is in TaxAct and a list says what
+  to look at; red only when the send stopped. Sending the same return again replaces its earlier copy in TaxAct.
+- When TaxAct is closed, UpTax opens it and waits for the preparer to sign in. A Windows notice says when TaxAct waits for something.
+
+### Fixed
+
+- None in the other programs.
+
+### Changed or removed
+
+- Removed: none. Supported forms, tax years and mappings of the other programs are unchanged.
+- The bundled page is the page of 0.2.114 with the TaxAct button and window added to one of its files; nothing is taken out. (990a7d62a)
+- Drake, ATX, ProSeries, Lacerte, CCH, TaxWise and CrossLink: no file changed. The Drake importer is the published one, byte for byte.
+- The package carries a map of TaxAct's own screens (page, question and box names, 57 files, about 2 MB, recorded with made-up returns). It is
+  needed to find the boxes and holds no client data. It is not in the source repository; `desktop/scripts/check-taxact-package.cjs` names the
+  exact files by checksum.
+- Not included, although on master: newer commits of colleagues that are not in 0.2.114 either.
+
+### Preservation and validation
+
+- The published source of 0.2.114 is an ancestor of this release.
+- TaxAct suite 772 tests: 770 pass, 2 skipped. Desktop 1,892 tests: 1,885 pass, 7 skipped. Release tools: 19 of 19.
+- Packaged files against the published 0.2.114: 3,480 before, 3,880 now; 0 missing, 6 changed (the program file, the app archive, `main.js`,
+  `preload.js`, `package.json` and one page file), 400 added, all of them Send to TaxAct. The 18 embedded Drake layouts and all ProSeries
+  mapping keys are the same.
+- Installer `UpTax-Setup-0.2.115.exe`: 194716848 bytes, SHA-256 `5745a8a74cae5cdc4f14f82d23b6dfdf6af50cefa162d438af12db702219c319`. It is not signed, like 0.2.114.
+- Installed silently over the published 0.2.114 and into an empty folder: every installed file is the packaged one. The installed app starts
+  and its updater reads the public feed. The automatic update from 0.2.114 itself can only be tried after publishing.
+- The page of the package, clicked through in a browser with made-up data: every Send button of 0.2.114 for the four return types, the
+  CrossLink window, and Send to TaxAct beside them.
+- Sent live to TaxAct 2026 (Evaluation Edition, made-up returns, saved only) with the program of this installer: 1040 259 of 259 values
+  read back (green), 1120-S 304 of 304, 1120 330 of 330 and 1065 307 of 308. The three business returns
+  are orange, because the totals in the made-up data do not add up; the one value of the 1065 is an answer TaxAct works out itself. A return
+  with an ordinary client name was refused before TaxAct was touched.
+- Not run again, because none of their files changed: the suites of the other tax programs and the Drake importer tests. `./run-tests.sh` was
+  not run as a whole.
+
+### Upgrade steps
+
+- None: install over 0.2.114, or let the updater do it.
+
+### Known limitations
+
+- Send to TaxAct was tested on one computer, with the Evaluation Edition of TaxAct 2026 Professional and made-up returns. It was not tested
+  with a paid licence or a network installation.
+- Some totals of business returns differ between UpTax and TaxAct; the card lists them.
+- When UpTax has no answer to TaxAct's question whether the taxpayer is a U.S. citizen or may work in the U.S., a test send answers Yes. This
+  has to change before client returns are allowed.
+- TaxAct must not be used while a send runs (about one to three minutes in the tests).
+- The limitations of 0.2.114 below still apply.
+
 ## v0.2.112 - 2026-12-25 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.112
