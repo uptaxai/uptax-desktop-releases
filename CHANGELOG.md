@@ -3,7 +3,7 @@
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.115
 Published as Latest on 2026-12-28 at the user's direction after the release gate passed (rerun immediately before promotion).
 Draft and published assets verified byte-identical to the tested build (EXE SHA-256
-5745a8a74cae5cdc4f14f82d23b6dfdf6af50cefa162d438af12db702219c319). After publishing, an installed 0.2.114 found the update.
+5745a8a74cae5cdc4f14f82d23b6dfdf6af50cefa162d438af12db702219c319). After publishing, the unpacked program of 0.2.114 found the update; it was not installed that way.
 
 Previous production release: **v0.2.114** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.114, source
 `e0ab5df73cdf4d5c31f3938b022fa36f1a03af0e`, installer SHA-256 `07efbb1ef418aca5e3f9f4e5b1adda07886d8a7b421179a7e6306d3271469c6a`).
