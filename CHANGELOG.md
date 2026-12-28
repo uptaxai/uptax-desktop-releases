@@ -1,3 +1,143 @@
+## v0.2.118 - 2026-12-29 (Published)
+
+Previous: v0.2.117. This release: v0.2.118.
+
+Previous production release: **v0.2.117** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.117, source
+`d0b00440aef2ac7cd8a44b59f520d231903d34b2`, installer SHA-256 `cf1fc6d73fbc04a21f76c4f640a518c6d2c11970e8938125c97db26cb2c06c53`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.118-drakefacts`, baseline
+`d0b00440aef2ac7cd8a44b59f520d231903d34b2`; candidate `304b6f9a39856d457a83d7143411fae8717cc288`. This release contains the whole of
+0.2.117, of 0.2.116 (Send to TaxWise 2025 and 2026) and of 0.2.115 (Send to TaxAct). All changes are for Drake, tax year 2026: Forms 1040, 1120-S, 1120 and 1065, and the
+result card. Built with `desktop/electron-builder.release-02118.cjs`.
+
+### Added
+
+- Business returns are calculated in Drake after the import, and their totals are compared with UpTax. Compared are total income on all three
+  forms, the income or loss of Schedule K line 18 on Form 1120-S, and taxable income, total tax and balance due on Form 1120.
+- The card lists every line of a business return that was not compared, with UpTax's amount and the reason, under "Not compared: check these in
+  Drake". With such a line the card never says that Drake matches UpTax. Lines that Drake's results window never shows have their own list,
+  "Not in Drake's results window: see the form in Drake"; they do not hold the match back.
+- Form 1065 is also compared by ordinary business income. The headline says when lines with amounts are not in Drake's results window ("Drake's
+  totals match UpTax"), and "Nothing to compare" when that window shows only zeros.
+- The bottom line of a business return may be up to $3 apart when whole-dollar entries explain it. The card then says "rounding". A larger
+  difference is a difference.
+- When Drake shows an unknown window or an unknown results layout after Calculate, UpTax stops waiting, says so and leaves the window as it is.
+- The card names each property tax bill that UpTax does not count, with its amount and the reason. A bill that can repeat a tax already on
+  the return says so.
+- The card names closing statements (points, prepaid interest, property tax, a sale) and worksheets that hold an amount which is not on the
+  return.
+- Business returns: every empty basic fact is named (for example accounting method, activity code, incorporation date, S election, address,
+  partners' address and kind), also that a Form 1065 state return is not transferred. Totals that came without their parts are named with the
+  amount: cost of goods sold, Schedule K line 2, Schedule M-2. So is partners' capital that the partners do not give.
+- W-2 salary deferrals over the yearly limit, which UpTax taxes on Form 1040 line 1h, are entered on screen 3 ("Excess elective
+  deferral/Strike benefits") for the taxpayer or the spouse. When UpTax does not say whose they are, they are named and not entered. Any other
+  part of line 1h without a source is named with its amount.
+- The printed totals of a broker statement that UpTax read only in part are entered on Form 8949, each checked against its own statement. A
+  total that the statement does not prove is named with box, amounts, gain and reason.
+- The card names one payment that the same payer reports on a Form 1099-NEC and on a Form 1099-MISC when UpTax counts both.
+- When totals of broker sales were not entered and their gain or loss is the difference in AGI, or can be a part of it, the card says so with
+  proceeds, basis, gain and reason.
+- The card shows in a block of its own which broker sales, or which statement total, of an earlier send were cleared in Drake and what is there
+  now. It is information only and no longer counts as an item to answer. When nothing else is open, the headline says that all values were
+  imported.
+- When Drake's totals were not compared with UpTax, the card says why and what to do next, and `desktop.log` has the reason as a code.
+
+### Fixed
+
+- A saved Drake business return with entries of the preparer is no longer replaced. The import of a business return is not a merge: until now a
+  second send replaced the saved return as a whole, and only the backup kept what was typed. Now UpTax refuses before anything is written,
+  unless the saved return is a new client or holds exactly what an earlier send wrote. A return that was only opened or calculated in Drake is
+  accepted.
+- Forms 1120 and 1065: meals go into Drake's 50% box with their total. Before, the deducted half was entered there and Drake halved it again.
+- Form 1120-S: investment income (Schedule K line 17a), section 199A income and section 199A W-2 wages are no longer entered. Drake calculates
+  all three and added the entered amounts to its own, so they were counted twice. When UpTax's amount differs from what Drake calculates from
+  the entries, the card names both amounts.
+- Form 1120-S: a shareholder's percentage keeps its decimals.
+- Form 1120: an advertising row of the other-deductions statement no longer replaces the advertising line.
+- Form 1120-S: the worksheets of other deductions and of Form 1125-A line 5 are entered also when rounding leaves them a dollar off or when
+  they have more than 14 rows.
+- A row that takes an amount back out of a deduction keeps its exact amount and its words.
+- Cost of goods sold whose parts do not give its total is entered as the total, and both amounts are named.
+- Depreciation without matching assets is entered: on Form 1065 on screen DED, on Form 1120 on screen 7 (Form 4562 line 16).
+- Form 1065: the other expenses of a rental property are entered.
+- A second send never leaves the single sales of a broker statement and its printed total together in Drake. The entries of the earlier send
+  are cleared only when every one is exactly what that send entered; otherwise they stay, the new ones are not entered, and both are named.
+- A second send of a statement total whose broker address is missing in UpTax no longer stops the import; the saved address stays.
+- Another amount that is already saved in the excess deferral field is kept, and both amounts are named.
+- The interest of a broker statement whose original UpTax could not prepare is entered when Schedule B and line 2b count it exactly once. A
+  box that no line of UpTax counts, and interest that can also be in another statement, stay out and are named with the reason. Without a
+  spouse on the return the interest is the taxpayer's.
+- The interest and dividends of a broker statement whose broker name is printed on two lines are entered.
+- A finished Drake sign-in is seen quickly, also while Drake is busy after it. When UpTax could not see whether Drake was signed in, the card
+  and the log say that with codes of their own, instead of asking for a sign-in that may be done.
+- The imported return is opened after one look through Drake's windows, so that a busy Drake does not use up the time for it. It is refused as
+  before when a dialog or another return is open in Drake.
+- On a second send a statement total is entered beside or instead of the single sales of an earlier send only when each of those sales is
+  proven to be from that send. Otherwise the total is held and named, and the saved entries stay. The single sales and the rest of a statement
+  are not entered beside a printed total that the preparer renamed.
+- The notes that say a statement total was entered go away for each box whose total is held.
+- The note about an open part of line 1h names the profit of a foreign business as a possible cause when the return has foreign
+  self-employment income.
+- A new Form 1120 client can be created in Drake 2026. UpTax did not know the name of Drake's C corporation button and stopped before anything
+  was created.
+
+### Changed or removed
+
+- Removed: none. Supported forms and tax years are unchanged. Every Send button, form and tax year of 0.2.117 stays.
+- ProSeries, Lacerte, CCH, ATX, CrossLink, TaxWise and TaxAct: no packaged file changed. The bundled page is that of 0.2.117.
+- Not included: the other newer commits on the source repository's master branch, as in 0.2.117. Only the change of line 17a of Form 1120-S was taken from it.
+
+### Preservation and validation
+
+- The published source of 0.2.117 is an ancestor of this release.
+- Packaged files against the published 0.2.117: 3,916 before, 3,920 now; 0 missing, 16 changed, 4 added, each with a reviewed reason. The 18
+  embedded Drake layouts, all ProSeries mapping keys and every file of the other tax programs are the same. In the Form 1120-S mapping list three
+  entries changed from entered to calculated by Drake: investment income, section 199A income and section 199A W-2 wages.
+- Drake importer 10,758 tests: all pass, 166 of them only in a process of their own (Drake 2025 and 2026 files cannot be loaded together).
+  Desktop 1,959 tests: 1,953 pass, 5 skipped (they need CCH), 1 fails (a Lacerte test; Lacerte is not installed on the build PC). One CCH
+  test ("element identity: two separate lookups") was left out. Release tools: 19 of 19.
+- TaxAct 770 of 772 (2 skipped), TaxWise 152 of 152, Sigma 31 of 31. The suites of ProSeries, Lacerte, CCH, ATX, CrossLink, OLT Pro and
+  ProConnect were not run for this version, because none of their packaged files changed. `./run-tests.sh` was not run as a whole.
+- The window checks of the progress card, the missing-facts pop-up, the dependent review and the updater pass on the package, and the
+  packaged app starts. The installer is not signed, like 0.2.117.
+- The checks with synthetic Drake windows (slow opening, lost confirmation) passed on an earlier local commit; the code that opens Drake is
+  the same.
+- Sent live to Drake 2026 with this build: one Form 1120-S. On Drake's printed forms Schedule K line 17a, the section 199A income and the
+  W-2 wages are right, and the compared totals match. Fourteen business returns and twelve Form 1040 returns were sent with earlier local builds of
+  the same Drake work.
+- Installed silently on a second Windows PC over the published 0.2.117: all 3,569 files are those of the package, the app passes its update check and
+  opens signed in, and its data folder was kept.
+- Not tested: the automatic update from 0.2.117; TaxAct and TaxWise live with this version; the refusal after an entry typed by hand, live in Drake (it is
+  tested with Drake's own file layout).
+
+### Upgrade steps
+
+- Install over 0.2.117, or let the updater do it.
+- **Business returns sent to Drake with an earlier version are refused once on the next send**, because those versions kept no copy of what they
+  sent. If nothing was typed into the return that is needed, delete that return in Drake and send again. Otherwise keep it and enter the
+  changes from UpTax by hand. Form 1040 returns are not affected.
+- **Form 1120-S returns that an earlier version sent for 2026 can hold investment income, section 199A income and section 199A W-2 wages twice.**
+  Sending again is refused for them (see above). Empty UpTax's amounts from the three boxes "Investment income", "Section 199A income" and
+  "Section 199A W-2 wages" in Drake by hand (screen K, tab "Other Information") and calculate again. Where you typed an adjustment of your own
+  into a box, take out only UpTax's part. Or, only if nothing was typed into the return, delete it in Drake and send again.
+
+### Known limitations
+
+- Business returns are not merged. After a change by the preparer in Drake, a new send is refused; the changes from UpTax are entered by hand.
+- Not compared, only listed on the card: total deductions, distributions, total assets and Schedule M-2 (Drake's results window does not show
+  them); a refund of Form 1120, because none was seen in Drake yet; Schedule K of Form 1065;
+  the owners' shares (Schedules K-1). Forms 990 and 1041 are not compared.
+- When Drake's Recent Returns window does not answer in time, the send stops before anything is written (DRAKE_CLOSE_HOME_TIMEOUT). Look
+  at Drake and send again.
+- The officer compensation of a Form 1120 without the officers' names is named on the card, not entered.
+- Entries of an earlier send that give way are blanked, not deleted: empty Form 8949 records stay in the Drake return.
+- A Form 8949 total entered without its lots needs the broker statement attached to the return.
+- The new notes are on the result card on this PC only; the result on the UpTax web page does not have them.
+- A broker with a foreign address gets no broker tab in Drake. On a second send its statement total is therefore held and named each time.
+- When the preparer renamed a plain statement total in Drake and UpTax's amount of it changes later, the new total is entered beside the renamed
+  one. This was found in the code and not tested.
+- The limitations of 0.2.117, 0.2.116, 0.2.115 and 0.2.114 below still apply, except that business returns are now calculated and compared in Drake
+  and are no longer replaced without a check.
+
 ## v0.2.117 - 2026-12-28 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.117
