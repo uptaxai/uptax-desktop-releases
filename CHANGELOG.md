@@ -1,3 +1,52 @@
+## v0.2.117 - 2026-12-28 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.117
+Published as Latest on 2026-12-28 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft assets verified byte-identical to the tested build (EXE SHA-256
+cf1fc6d73fbc04a21f76c4f640a518c6d2c11970e8938125c97db26cb2c06c53). The automatic update from 0.2.116 was not tried.
+
+Previous production release: **v0.2.116** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.116, source
+`581842a5681484b72e7d4c37dbb800b7b887f29e`, installer SHA-256 `8790b0ceb5f6d0b86cbb945d4c23bcfb8b90c496cff3b49975ecf5a63e2f02a6`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.117`, baseline
+`581842a5681484b72e7d4c37dbb800b7b887f29e`; candidate `d0b00440aef2ac7cd8a44b59f520d231903d34b2`. This release contains the whole of
+0.2.116. Built with `desktop/electron-builder.release-02117.cjs`.
+
+### Added
+
+- None.
+
+### Fixed
+
+- The line "Test returns only: ..." no longer stands under the Send to TaxAct button.
+
+### Changed or removed
+
+- Removed: only that line. Supported forms, tax years and mappings are unchanged.
+- Send to TaxAct still takes test returns only (ZZ names and made-up tax IDs). Any other return is refused before TaxAct is touched, and the
+  message of the send says why.
+- No file of any tax program and no page file changed. The Drake importer is the published one, byte for byte.
+
+### Preservation and validation
+
+- The published source of 0.2.116 is an ancestor of this release.
+- Desktop 1,899 tests: 1,892 pass, 7 skipped. Release tools 19 of 19. The suites of the tax programs were not run again, because none of their
+  files changed. `./run-tests.sh` was not run as a whole.
+- Packaged files against the published 0.2.116: 3,916 before and now; 0 missing, 0 added, 4 changed (the program file, the app archive,
+  `preload.js`, `package.json`), no mapping entry removed.
+- Installer `UpTax-Setup-0.2.117.exe`: 194974684 bytes, SHA-256 `cf1fc6d73fbc04a21f76c4f640a518c6d2c11970e8938125c97db26cb2c06c53`. It is not signed, like 0.2.116.
+- Installed silently over the published 0.2.116: every installed file is the packaged one. In the installed app the line is gone on returns of all
+  four types, and a return that is not a test return is refused before TaxAct is touched. The automatic update itself can only be tried after
+  publishing.
+
+### Upgrade steps
+
+- None: install over 0.2.116, or let the updater do it.
+
+### Known limitations
+
+- The button does not say that only test returns are accepted; a preparer learns it from the message after pressing it.
+- The limitations of 0.2.116 below still apply.
+
 ## v0.2.116 - 2026-12-28 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.116
