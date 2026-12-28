@@ -1,3 +1,76 @@
+## v0.2.116 - 2026-12-28 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.116
+Published as Latest on 2026-12-28 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft and published assets verified byte-identical to the tested build (EXE SHA-256
+8790b0ceb5f6d0b86cbb945d4c23bcfb8b90c496cff3b49975ecf5a63e2f02a6). The automatic update from 0.2.115 was not tried.
+
+Previous production release: **v0.2.115** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.115, source
+`05ec9584cdd9d97288c87b3280351c1daf04502c`, installer SHA-256 `5745a8a74cae5cdc4f14f82d23b6dfdf6af50cefa162d438af12db702219c319`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.116`, baseline
+`05ec9584cdd9d97288c87b3280351c1daf04502c`; candidate `581842a5681484b72e7d4c37dbb800b7b887f29e`. This release contains the whole of
+0.2.115. The changes are Send to TaxWise for 2025 and 2026, all four forms, and the Send to TaxAct button on every computer. Built with
+`desktop/electron-builder.release-02116.cjs`.
+
+### Added
+
+- **Send to TaxWise 2026**, beside TaxWise 2025.
+- **Send to TaxWise for Forms 1120 and 1065**, beside Forms 1040 and 1120-S, for both years.
+- More reaches TaxWise by itself, for both years: long lists of other deductions, Schedules K-1 without a shareholder type, partner percentages,
+  last year's facts, and the loss years of a net operating loss, accounting method, business activity and a sole owner's shares when
+  UpTax's review notes state them.
+- Form 1040: all state and box 14 rows of a W-2, all states of a 1099-NEC, and the 25% gain of an installment sale are entered.
+
+### Fixed
+
+- **Send to TaxAct is shown on every computer**, also when TaxAct 2026 is not installed; before, the button was missing there. A send without
+  TaxAct stops at the first step, says that TaxAct 2026 was not found, and writes nothing.
+- 1120-S meals listed row by row, and officer pay without a list of officers from $500,000 of receipts, now reach TaxWise.
+- An import no longer waits at the Enter EIN box when TaxWise asks about a deleted return, and closes the open return again when TaxWise
+  ignored the first try.
+
+### Changed or removed
+
+- Removed: none.
+- A return goes only to the TaxWise of its own tax year. When that TaxWise is not installed, the message names the year. A return without a
+  tax year is refused; it is never taken for 2025.
+- TaxWise is found wherever it is installed: also by desktop and Start menu shortcuts, under another brand name, and by a short search of the
+  drives.
+- Send to TaxAct still takes test returns only (ZZ names and made-up tax IDs), tax year 2026 only. Its converter and screen map are those of 0.2.115.
+- The bundled page is the page of 0.2.115 with one change: it offers Send to TaxWise for Forms 1120 and 1065 too.
+- Drake, ATX, ProSeries, Lacerte, CCH and CrossLink: no file changed. The Drake importer is the published one, byte for byte.
+- Not included, although on master: newer commits of colleagues that are not in 0.2.115 either.
+
+### Preservation and validation
+
+- The published source of 0.2.115 is an ancestor of this release.
+- Desktop 1,899 tests: 1,892 pass, 7 skipped. TaxWise converter 148 of 148, its planners 58 of 58. TaxAct 772 tests: 770 pass, 2 skipped.
+  Release tools 19 of 19.
+- Packaged files against the published 0.2.115: 3,880 before, 3,916 now; 0 missing, 29 changed, 36 added, no mapping entry removed. All
+  differences are the program file, the app archive, `main.js`, `preload.js`, `package.json`, the TaxWise and TaxAct send modules, one page file,
+  and the TaxWise converter with its planners. The Drake importer, the TaxAct files and the CrossLink files are the same bytes.
+- Installer `UpTax-Setup-0.2.116.exe`: 194974700 bytes, SHA-256 `8790b0ceb5f6d0b86cbb945d4c23bcfb8b90c496cff3b49975ecf5a63e2f02a6`. It is not signed, like 0.2.115.
+- Installed silently over the published 0.2.115: every installed file is the packaged one. The automatic update itself can only be tried after
+  publishing.
+- The installed app, started as on a computer without TaxAct: Send to TaxAct stands on returns of all four types, and a send stops at step 1 with
+  the message that TaxAct 2026 was not found. Send to CrossLink is still on Form 1040. With this installer a 1040 was sent to TaxWise 2026
+  with the button, and an 1120-S was imported into TaxWise 2025 with the installed converter; TaxWise refused no value of the 1120-S.
+- The same TaxWise converter files were tested live before in TaxWise 2025 and 2026 (Training user, practice tax IDs) with all four forms.
+- A send into TaxAct was not repeated: its converter is that of 0.2.115. The suites of the other tax programs and the Drake importer tests were
+  not run again, because none of their files changed. `./run-tests.sh` was not run as a whole.
+
+### Upgrade steps
+
+- None: install over 0.2.115, or let the updater do it.
+
+### Known limitations
+
+- TaxWise holds whole dollars, so some lines differ from UpTax by a dollar or so.
+- Some lines of Forms 1120 and 1120-S differ between UpTax and TaxWise 2026; compare the return in TaxWise before using it.
+- Send to TaxWise was tested on one computer, in TaxWise's Training user, with practice tax IDs.
+- TaxWise must not be used while a send runs.
+- The limitations of 0.2.115 below still apply.
+
 ## v0.2.115 - 2026-12-28 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.115
