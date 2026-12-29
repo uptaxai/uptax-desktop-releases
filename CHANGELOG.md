@@ -1,3 +1,149 @@
+## v0.2.120 - 2026-12-29 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.120
+Published as Latest on 2026-12-29 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft and published assets verified byte-identical to the tested build (EXE SHA-256
+c1f263abb4c7e8d3f1ceb6fe5022ebfa0fd59757d800e53b0891e9aa53d07df5).
+
+**S corporation returns with more than one shareholder that were sent to Drake 2026 with an earlier version have wrong Schedules K-1: send them
+again, or enter each shareholder's shares in 'Shares at start of year' on Drake's K1E screen and calculate again.**
+
+**In 0.2.119 and earlier an S corporation with several shareholders could also get its nondeductible expenses on the last shareholder's Schedule K-1
+only. Check box 16, code C, of the Schedules K-1 of such returns that are already in Drake.**
+
+Form 1120-S returns that were sent with 0.2.117 or older can also keep doubled boxes (investment income, section 199A income and section 199A W-2
+wages), and a new send is refused for them once: see "Upgrade steps".
+
+Previous production release: **v0.2.119** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.119, source
+`46051a9788f28c4fdbfeed3cb921e8ba64f4a12d`, installer SHA-256 `610c9d1abf9ea542d8f6cf75ec2e24a3543b742a4375cf649bdd088f153d6ba7`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.120-drakefacts`, commit `0dbb2e399968d0a1bb1269cc25d80a28ceda7aef`. This release contains
+the whole of 0.2.119 (Send to TaxAct takes every return) and 0.2.118. All changes are for Drake, tax year 2026.
+
+### Added
+
+- Form 1120-S: distributions that do not follow the shares are entered for every shareholder, and the dividend from accumulated earnings and profits
+  goes to Schedule K line 17c.
+- Before a Form 1065 is sent, UpTax asks whether each partner is a general or a limited partner.
+- A nonprofit return (Form 990, 990-EZ, 990-PF, 990-T) now says why it is not sent to Drake and what to do.
+- Form 1040: these are entered now, and were left out or held before: wash sales whose broker address could not be split; sales with a market
+  discount; stock plan and purchase plan sales; sales without a printed box, basis or purchase date; both spouses' rental income from one
+  partnership; K-1 box 11 other income; New Jersey family leave from a W-2 state row; joint Social Security without a form or owner.
+- Form 1040 rentals: expenses that have no category in UpTax are entered as other expenses and named. Days of rental use given as text are entered,
+  and a vacation rental without days is named.
+- Before a Form 1040 is sent, UpTax asks for each Form 1095-A that it holds whether everyone the policy covers is on the return. The answer is
+  saved in UpTax, which then calculates Form 8962 with it. A policy that also covers somebody else is not entered; the card names it with the
+  reason.
+- Before a Form 1040 is sent, UpTax asks which HSA coverage a person had when UpTax only assumed self-only coverage and the contributions are over
+  that limit. The answer is saved in UpTax.
+- Before a Form 1120-S or 1065 without shareholders or partners is sent, UpTax asks for them and their shares and saves them in UpTax.
+- The steps of opening the saved return and their times are in the automation log of the job. The log holds fixed words only, never a name, an ID
+  or a typed text.
+
+### Changed
+
+- Exactly the Forms 1095-A that Form 8962 of UpTax cites are entered in Drake. Each other one is named with its reason. A policy without a list
+  of covered people is entered with its amounts, and the empty list is named. On a joint return a recipient that was read badly no longer keeps
+  the policy out when UpTax knows whose it is.
+- Forms 1095-A are also entered when UpTax decides that there is no premium tax credit and no advance credit was paid.
+- The preparer is told when UpTax has not confirmed whose a Schedule C business is on a joint return.
+- Form 1120: the payment with Form 7004 comes from Schedule J line 17. Schedule J lines 9g, 15 and 18 have their own entries. Contributions below
+  1% of taxable income are left out of what Drake deducts. Federal income tax per books and deferred state tax go to Schedule M-1.
+- Form 1120-S: pay of officers with and without stock goes on its own line, and box 1 of a received partnership K-1 on that K-1's screen.
+- Form 1065: capital gains of Schedule K lines 8 and 9a go where Drake takes them, and what no entry carries is named. Partners' contributions are
+  split into cash and property. Legal fees of a rental property are entered.
+- The note on Form 8962 line 7 gives the amounts of both programs, and the card says that the amounts of Form 1095-A are in Drake when only names
+  or dates are open.
+
+### Fixed
+
+- Form 1120-S: Schedule K was allocated wrongly when there was more than one shareholder. The ownership percentage stood in the box for the officer's
+  stock, so Drake gave everything to one shareholder. The shares of every shareholder are entered now. When only percentages are known, they are
+  entered as whole numbers in the same ratio and named.
+- Form 1120-S: nondeductible expenses reach the Schedule K-1 of every shareholder. They could stand on the last shareholder's Schedule K-1 only. The
+  disallowed part of meals has its own entry in Drake.
+- Form 1120-S: a shareholder's beginning basis that UpTax does not know is always named.
+- Form 1120-S: a dated change of ownership uses UpTax's weighted share of the year. Basis, officers and loans go to the shareholder by TIN and whole
+  name. What fits no shareholder is named.
+- Form 1065: the details of deductions that UpTax moved to Form 8825 are left out together with the deductions, and named.
+- Form 1040, second send of a return: rental expenses are not deducted twice, benefits without a form move to the owner of the form that came later,
+  K-1 other income stays with its person, and a rollover that UpTax no longer taxes loses its mark.
+- Form 1040, second send of a return: a saved K-1 other income row goes only when UpTax's own list of Schedules K-1 says so; other income the
+  preparer typed, and income that moves to the other person, are named. Rollovers of the same amount are told apart by their payer.
+- The fill report of a send lists every note, also those about no single item of the return, such as a rental without its days.
+- A direct rollover that UpTax taxes is marked as taxable in Drake.
+- K-1 box 13 lines with one code are entered as one row.
+- A sale that is not in Drake says why on its own line, also when a statement prints it twice.
+- Forms 1120, 1120-S and 1065: Drake depreciates twelve months also in a short tax year. The amount UpTax prorated is entered as the override,
+  without the section 179 election, or the asset is named. An asset counts as placed this year when its date is in the tax period.
+- Forms 1120 and 1065: depreciation in the cost of goods sold is no longer counted twice.
+- Form 1120: entertainment that UpTax held from the deduction goes to the nondeductible line. A listed asset without evidence of business use is
+  named, and entered only when it is sold or fully depreciated. Preferred stock is read under both of its names.
+- Form 1065: page 1 deductions that UpTax already moved to Form 8825 are no longer deducted a second time; they are held and named.
+- Form 1099-MISC: a printed property address or a description of box 3 no longer stops the statement; the text is named.
+- Form 1099-R with a blank box 2a went to Drake as taxable 0. The taxable amount UpTax uses is entered and named.
+- Section 1256 contracts from several Forms 1099-B are entered when each account of Form 6781 is exactly one statement.
+- The qualified business loss of an S corporation K-1 that is held only for its participation or basis is entered.
+- Partnership K-1 box 13 codes V, AC and X are entered when UpTax deducts the whole amount; otherwise they are named.
+- Opening the imported return: a key pressed by somebody else while Drake's Open/Create window is open landed in its search box and stopped the
+  opening. The box is now cleared and the client ID typed again, at most three times. When it still fails, the card says so in words.
+- When the return is not opened, UpTax closes the Open/Create window it opened, and only that one. Left open, it stopped the next send.
+- When the list of Drake's Open/Create window stays empty, as it can soon after a sign-in, UpTax closes the window and opens it once more.
+- Drake's question whether to create the client is answered No when it names exactly the ID UpTax entered. Every other question stays for the
+  preparer.
+- Drake's main window is read in one pass before a client is created and before Drake is closed, so that a slow Drake no longer uses up the 45
+  seconds.
+
+### Changed or removed
+
+- Sample data in the app page and examples in comments replaced; demo pictures removed. The app does not use them.
+- Supported forms and tax years are unchanged. Every Send button of 0.2.119 stays.
+- CCH and TaxWise: their own files are the published ones. In some files of ATX, CrossLink, Lacerte, ProSeries and TaxAct only comments or one line
+  of a document changed. The transfer check that all programs share has the new sentence for nonprofit returns; it is used for Drake only.
+
+### Preservation and validation
+
+- Compared file by file with the installer of 0.2.119: of its 3,920 files only the 17 with the demo pictures are left out. 28 changed and 3 were added,
+  each with a reviewed reason. Compared with 0.2.118 as well: the same 17 left out, 33 changed, 3 added.
+- Drake importer tests: 11,331 of 11,331 passed. Desktop tests: 2,004 passed, 5 skipped, 1 failed: the Lacerte test that needs a Lacerte file which
+  is not on the test computer. TaxAct tests: 771 passed, 2 skipped. TaxWise tests: 152 of 152.
+- ATX and Lacerte, where only comments changed: of the 35 ATX tests that were run, 28 passed, 2 need a file that is not on the test computer and 5
+  failed, the same 5 as with the source of 0.2.119. Of the 511 Lacerte tests that were run, 505 passed, 2 were skipped and 4 failed, because they need
+  Lacerte files that are not on the test computer.
+- 78 business returns and 495 individual returns were sent again, without Drake, over a file of 0.2.118. Nothing was entered twice, and none was
+  refused.
+- Sent live to Drake 2026 with a build of the same program code and compared with UpTax: 8 first sends, and 4 second sends into the same, already calculated client. After
+  the second send all totals and the number of values were the same as after the first. On the printed Schedules K-1 of two S corporations (two and
+  three shareholders) nondeductible expenses, business income and distributions per shareholder are as in UpTax, apart from $1 rounding. One
+  partnership and one return with Form 1095-A match apart from rounding and the late payment penalty.
+- The four window checks (progress card, questions before a send, review of a held return, update) passed on a build of the same program code. This
+  package starts and shows its window. The test computer had no connection for it, so the check ended at the update screen.
+- Installed silently on a second Windows computer over the published 0.2.119, without errors: all 3,552 installed files are the built ones, the app
+  opens signed in, and its data is kept.
+- Not tested: the automatic update from 0.2.119 (only possible after publishing), and a first installation on an empty computer.
+
+### Upgrade steps
+
+- Install over 0.2.119 or an older version, or let the updater do it.
+- Form 1120-S returns with more than one shareholder that were sent with 0.2.118 or 0.2.119: send them again. If something was typed into the Drake
+  return, the new send is refused: enter each shareholder's shares in "Shares at start of year" on the K1E screen, calculate again, and check box 16,
+  code C, of every Schedule K-1.
+- Form 1120-S returns that were sent with 0.2.117 or older: a new send is refused once, because those versions kept no copy of what they sent. If
+  nothing was typed into the return that is needed, delete it in Drake and send again. Otherwise enter each shareholder's shares as above, empty
+  UpTax's amounts from "Investment income", "Section 199A income" and "Section 199A W-2 wages" (screen K, tab "Other Information") and calculate
+  again. Where you typed an adjustment of your own into such a box, take out only UpTax's part.
+
+### Known limitations
+
+- Form 1120-S: the difference in section 199A W-2 wages is named, not entered. The code that enters it is switched off until Drake has shown how it
+  counts.
+- Drake 2026 still takes Form 8962 line 7 from the table of 2025 for incomes between 100% and 400% of the poverty line. The Form 1095-A is
+  entered, and the card names the difference with both amounts.
+- A policy shared with somebody outside the return (Form 8962 Part IV) is not entered.
+- On returns with several hundred stock sales the import can take some minutes longer before the return opens in Drake.
+- Partnership returns (Form 1065) with distributions: Drake shows them in each partner's capital account, but Schedule K line 19a and box 19 of the
+  Schedules K-1 stay empty. Enter them in Drake. This is the same in earlier versions.
+- The limitations of 0.2.119 and 0.2.118 still apply.
+
 ## v0.2.119 - 2026-12-29 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.119
