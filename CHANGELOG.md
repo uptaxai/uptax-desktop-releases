@@ -1,3 +1,68 @@
+## v0.2.119 - 2026-12-29 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.119
+Published as Latest on 2026-12-29 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft and published assets verified byte-identical to the tested build (EXE SHA-256
+610c9d1abf9ea542d8f6cf75ec2e24a3543b742a4375cf649bdd088f153d6ba7).
+
+Previous production release: **v0.2.118** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.118, source
+`304b6f9a39856d457a83d7143411fae8717cc288`, installer SHA-256 `a4819513160a21feb195332a3ce1889aacd0c1fe18b6932cc3ef07bd0a4710b0`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.119-taxact`, baseline
+`304b6f9a39856d457a83d7143411fae8717cc288`; candidate `46051a9788f28c4fdbfeed3cb921e8ba64f4a12d`. This release contains the whole of
+0.2.118. All changes are for Send to TaxAct 2026. Built with `desktop/electron-builder.release-02119.cjs`.
+
+### Added
+
+- After a Form 1040 send, UpTax asks whether the taxpayer and the spouse are U.S. citizens or allowed to work in the U.S., when UpTax has no
+  answer to this question.
+
+### Fixed
+
+- Form 1040: the question whether the taxpayer and the spouse are U.S. citizens or allowed to work in the U.S. was answered Yes when UpTax had
+  no answer. It is now entered only from UpTax's own answer. Without one the box stays empty and UpTax asks you to answer it in TaxAct.
+- An answer to this question that UpTax has and the send entered was also listed as a value without a place.
+
+### Changed or removed
+
+- **Send to TaxAct takes every return** of Form 1040, 1065, 1120 and 1120-S, tax year 2026. 0.2.115 to 0.2.118 took test returns only (names
+  starting with ZZ, made-up tax IDs). The return is saved in TaxAct on this computer. Nothing is filed, printed or sent from TaxAct.
+- Removed: the automatic Yes to the citizen question of Form 1040.
+
+### Preservation and validation
+
+- Packaged files against the published 0.2.118: 3,920 before and now; 0 missing, 0 added, 8 changed (the program file, the app archive, its
+  `package.json`, and five files of Send to TaxAct). The page, the Drake importer and every other tax program are byte-identical.
+- Installer `UpTax-Setup-0.2.119.exe`: 195036563 bytes, SHA-256 `610c9d1abf9ea542d8f6cf75ec2e24a3543b742a4375cf649bdd088f153d6ba7`.
+- Installed silently over the published 0.2.118 and into an empty folder: every installed file is the packaged one. The installed app starts
+  and its updater reads the public feed.
+- Tests: desktop 1,949 of 1,956 (7 skipped), Send to TaxAct 771 of 773 (2 skipped), release tools 19 of 19; none failed.
+- Sent live to TaxAct 2026 (Evaluation Edition, made-up returns, saved only) with the packaged program: Form 1040 with an ordinary client name
+  259 of 259 values read back (green), 1120-S 304 of 304, 1120 330 of 330 and 1065 307 of 308. The three business returns are orange, because
+  the totals in the made-up data do not add up; the one value of the 1065 is an answer TaxAct works out itself.
+
+### Upgrade steps
+
+- UpTax 0.2.118 offers the update by itself. Or download the installer below, close UpTax completely and run it.
+- Nothing has to be set up again.
+
+### Known limitations
+
+- Check every return in TaxAct before you use it. Green means that every value UpTax sent is in TaxAct and that the totals agree; orange comes
+  with a list of what to look at.
+- Sending a return again replaces the copy UpTax saved in TaxAct before, with everything typed into it since. The replaced file is kept in the
+  folder of that send on this computer.
+- A rental, farm rental or Schedule K-1 counts as not sold this year unless UpTax shows its sale, as in UpTax's own figures.
+- Send to TaxAct works in the TaxAct program with automated steps. Check that your TaxAct licence allows this before you use it.
+
+Not checked:
+
+- A purchased edition of TaxAct 2026, and a second computer.
+- Child tax credit with an open citizen question: with made-up SSNs TaxAct gives no such credit.
+- The automatic update from 0.2.118 to its end (it can only be tried after publishing).
+- `./run-tests.sh` as a whole and the suites of Drake, ProSeries, Lacerte, CCH, ATX, TaxWise, CrossLink, Sigma, OLT Pro and ProConnect: no file
+  of theirs changed since 0.2.118.
+- The installer is not signed, like 0.2.118.
+
 ## v0.2.118 - 2026-12-29 (Published)
 
 Previous: v0.2.117. This release: v0.2.118.
