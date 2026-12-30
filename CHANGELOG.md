@@ -1,3 +1,146 @@
+## v0.2.121 - 2026-12-30 (Published)
+
+Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.121
+Published as Latest on 2026-12-30 at the user's direction after the release gate passed (rerun immediately before promotion).
+Draft and published assets verified byte-identical to the tested build (EXE SHA-256
+3868a7a08882529629fcb4c5b4ac424493c84383a5f98c3d7f079d275c89b590).
+
+Previous: v0.2.120. This release: v0.2.121.
+
+**Before you send a business return again, read these two points:**
+
+- **Partnership returns (Form 1065) that were sent with 0.2.120 or older move to the tax basis with the next send.** UpTax keeps the partners' capital
+  on the tax basis. Drake was left on the book basis before. The next send marks "Tax-Basis" and the automatic adjustments on screen M1, so Schedule
+  M-2 and item L of the Schedules K-1 can show other amounts than before. This happens when UpTax has capital amounts and they are on the tax
+  basis; the note of the send says so.
+- **When something was typed into the Drake return, the next send is refused and nothing in Drake changes.** This also applies to partners' guaranteed
+  payments or distributions that were typed in after a note of an earlier version. Write down what you typed and still need, delete the return in Drake
+  and send it again. UpTax enters these amounts itself now. Or keep the return and enter the changes by hand.
+
+Previous production release: **v0.2.120** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.120, source
+`0dbb2e399968d0a1bb1269cc25d80a28ceda7aef`, installer SHA-256 `c1f263abb4c7e8d3f1ceb6fe5022ebfa0fd59757d800e53b0891e9aa53d07df5`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.121-drakefacts`, commit `6db2377c49e1d5aad03e1ed483bb465a6da3fe61`. This release contains the whole
+of 0.2.120. All changes are for Drake, tax year 2026.
+
+### Added
+
+- Forms 1120-S and 1065, cash gifts: when UpTax does not know who received a gift, the pop-up asks whether it went to a public charity (60 percent
+  limit) or to a private foundation or other organization (30 percent limit). The answer is saved in UpTax. "Not sure" saves nothing, and UpTax
+  goes on with 30 percent.
+- Form 1040: when UpTax has no filing status, it calculates the return as Single. The pop-up asks for the status now.
+  The answer is saved in UpTax, UpTax calculates again, and for a married status the spouse is asked next. Without an
+  answer the missing status is named and none is entered; a status that the Drake return already has stays.
+- Form 1065: guaranteed payments (Schedule K lines 4a and 4b) and distributions (line 19) are entered. When the partners did not receive them by
+  their percentages, the amount of each partner is entered, if the amounts add up to the line. Otherwise each partner is named with both amounts.
+- Form 1065: the partners' capital is worked out on the tax basis, as in UpTax. What still differs is named with both amounts.
+- Form 1065: profit, loss and capital percentages are entered as UpTax has them, for the beginning and the end of the year when they changed. Other
+  rental income and tax-exempt interest are entered.
+- Form 1120: more lines of Schedule M-1 are entered: differences between books and tax return, officer pay and typed adjustments.
+- Form 1120-S: fiscal and short tax years, tax-exempt interest, more lines of Schedule M-1, Schedule L line 25 and other deductions are entered.
+- Form 1120: Schedule L lines 24 and 26 (adjustments to shareholders' equity) are entered. They were left out without a word before.
+- Form 1040, passive losses of a Schedule K-1 from last year (Form 8582): when UpTax has the amount and the K-1 is passive in Drake, it is entered
+  for the regular tax. An amount that the Drake return already has stays. Otherwise the loss is named with the amount and its place in Drake. The
+  amount for the AMT is not known to UpTax and is named. Losses of publicly traded partnerships are named, not entered.
+- Form 1040: these have their own fields in Drake now: mortgage points without a Form 1098 (Schedule A line 8c), and income from a stock purchase plan
+  that is not on a Form W-2 (when there is no spouse on the return; otherwise it is named). The phone, cell phone, fax and e-mail of taxpayer and spouse
+  are entered.
+
+### Changed
+
+- All four forms: amounts, entries and documents of UpTax that cannot be entered are named with what is known about them.
+- Forms 1120-S and 1065: contributions go into the box of the limit that UpTax used. Before, all went into "Cash 60%". Drake has no
+  box there for noncash gifts with the 50 percent limit: that amount is named and not entered. When noncash gifts are more than $500, the note says that
+  Drake asks for Form 8283, which UpTax does not send.
+- Forms 1065, 1120 and 1120-S: when the lines of UpTax's own Schedule L do not add up to its total, the note says so with both amounts. The lines are
+  entered as they are, and Drake adds them up itself.
+- Send to Drake: a file that UpTax still marks as not ready is never sent. The send waits for UpTax to finish. If UpTax
+  does not finish, nothing is sent, and the message says what to do.
+- Form 1040: hobby income of a Form 1099-NEC goes to Schedule 1 line 8j, without self-employment tax, and no longer to a business.
+- Form 1040: a K-1 loss that UpTax takes as passive from last year's Schedule E is entered as passive. The note asks you to confirm it.
+- Form 1040: UpTax's estimated tax penalty (line 38) is not entered when the return has an estimated payment from a trust's K-1 (Form 1041). Drake 2026 leaves payments out
+  of line 26 when both are there. The payment is entered and the penalty is named with its amount. On a second send, a penalty from an earlier send is
+  cleared, and an amount that you typed stays.
+- Form 1040, second send of a return:
+  - Schedule 1 line 8j: a saved amount is cleared only when it is exactly what an earlier send entered. When UpTax has an amount for that line, it
+    replaces the saved one, and the old amount is named.
+  - Schedule A line 8c: when UpTax has the points on a Form 1098 now, and they equal the saved amount on line 8c, that amount is cleared and named.
+    UpTax cannot tell whether an earlier send or you entered it. If you typed it for other points, enter it again.
+  - Screen 4562: a saved sale price is cleared only when it is UpTax's own amount and the sale is on its own form now. Any other price stays and is
+    named.
+  - Forms 4797, 6252 and 8824: a sale that was corrected in UpTax replaces the saved one only when it is clearly the same sale: one saved sale with the
+    same name, purchase date and cost, and only the sale date or only the price is different. The note gives the old and the new amounts. In every other
+    case the saved sale stays, nothing is added, and both sales are named.
+
+### Fixed
+
+- Forms 1065, 1120-S and 1120: Schedules L, M-1 and M-2, and item L of the Schedules K-1 of a partnership, stayed blank in print
+  for a small partnership or corporation, although their amounts were on the screens. When UpTax has amounts there, they print now. The answer to the
+  question about the size of the business is not changed.
+- Form 1040: the sale of an asset that is in the asset list and on Form 4797 was counted twice. It is counted once now. A price that UpTax does
+  not count as a sale is named with its date. When Form 4797 is not entered as a whole, the note names the sale and UpTax's gain or loss,
+  so that it can be compared in Drake.
+- Form 1065: the sale of an asset that is in the asset list and on Form 4797 was counted twice. It is counted once now, also when the two dates
+  differ, if one asset and one sale have the same name. When more have the same name, the doubt is named.
+- Form 1120: a sale from the asset list and on Form 4797 is entered once, on the screen of its asset. Unfinished and installment sales are named.
+- Form 1120-S: a sale or an exchange is matched to its own asset and entered once, or named.
+- All four forms: a sale dated before or after the tax year is named, because Drake does not count it.
+- Forms 1065, 1120 and 1120-S: an asset that was sold before the tax year is named with the depreciation that UpTax still has.
+- Forms 1065 and 1120-S: a partner's or shareholder's name with the address below it left the name empty on the Schedule K-1. The name is entered now, and the address
+  when it is complete.
+- Form 1040: the note of an S corporation K-1 said that the K-1 was held, although it was in Drake. It says now that the K-1 is
+  entered, and names only what is missing.
+- Form 1065: a partner without a kind in UpTax is printed as an individual; this is named now. Partners whose names begin alike are not mixed up.
+- Form 1120: Drake lowered the book income and the change of retained earnings by the tax of the return when the books have no federal income tax.
+  UpTax enters a 0 there now. When UpTax does not know the tax of the books, the line stays blank and is named.
+- Form 1040: names and addresses on Forms 1099-NEC and 1099-MISC are entered without the marks that stop
+  e-filing. Payers without a complete address are named, because Drake does not e-file their form. One EIN on a Schedule C of both the taxpayer and
+  the spouse is named too.
+- Form 1040: crop insurance (box 9) and fish purchases (box 11) of a Form 1099-MISC reach no line in Drake. They are named with payer and amount, and the
+  note says whether UpTax counts the crop insurance on Schedule F.
+- All forms: an amount that UpTax only mentions in an open review item is named once, with what it is and where it
+  belongs. A carryover of last year's state return that nothing uses is named in one line.
+- Form 1040: when a form or a business is not entered as a whole, the note gives its amounts, for example receipts,
+  expenses and interest.
+- Send to Drake: when questions for the pop-up could not be prepared, the return went to Drake without a word about it. One item that cannot be
+  prepared loses only its own question now. The return is still sent, and the final card says that questions were not asked and what to check in
+  UpTax. The card also names a check of its own that could not be made.
+
+### Changed or removed
+
+- No function and no file was removed.
+
+- The page and all other tax programs are those of 0.2.120. In the app, only the pop-up and the final card of a send to Drake changed. Supported
+  forms and tax years are the same.
+
+### Preservation and validation
+
+- Compared file by file with the installer of 0.2.120: all 3,906 files of 0.2.120 are there, none is missing, none was added, 13 changed, each with a reviewed reason. All 18 Drake screen layouts are
+  the same, and no Drake mapping of 0.2.120 was removed.
+- Drake importer tests: 12,529 of 12,529 passed; 245 of them only in a process of their own. Desktop tests: 2,044 of 2,050 passed, 5 skipped, 1 failed. The failing test needs a Lacerte
+  file that is not on the build computer.
+- Sent live to Drake 2026 with this build and compared with UpTax: two partnerships, one S corporation and one individual return. The totals were equal. The printed forms of the business returns
+  were read. The question about cash gifts to charity and the question about the filing status both came up, and the answers were saved in UpTax and used. Not looked at in the print: the 60 or
+  30 percent class of a gift. No corporation (Form 1120) was sent live with this build.
+- Sent again without opening Drake, over files saved by 0.2.120: 590 stored returns. None was refused, and no amount was doubled.
+- The window checks passed and the packaged program starts. On a second Windows computer the installer was run over 0.2.120; all 3,552 program files are identical to the build.
+- Not tested: the automatic update from 0.2.120 (only possible after publishing), and a first installation on an empty computer.
+
+### Upgrade steps
+
+- Install over 0.2.120 or an older version, or let the updater do it.
+- Partnership returns: send them again to get the tax basis, the guaranteed payments and the distributions. Then look at Schedule M-2 and item L.
+- Business returns with something typed into Drake: see the second point at the top.
+
+### Known limitations
+
+- Form 1040, passive losses from last year: Drake allows none of the loss for the AMT (Form 6251) until its AMT amount is typed in.
+- Form 1040: the penalty of a return with an estimated payment from a trust's K-1 has to be checked in Drake, see above.
+- Forms 1120-S and 1065: noncash gifts with the 50 percent limit have no box in Drake and are named.
+- Form 1065 with distributions: the limitation of 0.2.120 (Schedule K line 19a and box 19 stay empty) is gone.
+- The other limitations of 0.2.120, 0.2.119 and 0.2.118 still apply.
+- On a second send, documents that have no name, no tax ID and no amount in UpTax can appear in Drake again as empty rows (seen with K-1s and Form 1099-NEC). No amount was doubled in any test.
+  0.2.120 does the same. Delete the empty rows in Drake. Not tested: a K-1 of an S corporation (Form 1120-S) without name and tax ID.
+
 ## v0.2.120 - 2026-12-29 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.120
