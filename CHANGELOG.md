@@ -1,3 +1,99 @@
+## v0.2.124 - 2026-12-31 (Published)
+
+Previous: v0.2.123. This release: v0.2.124.
+
+**Before you send a return again:**
+
+- **Form 1040 with cash gifts beside the standard deduction:** 0.2.123 and older could enter gifts in Drake that UpTax does not count. This version takes back only what it entered itself, so an amount
+  from a send before this version stays in Drake and is named. Delete it there yourself if it is not yours. Later sends take their own amount back. If you typed exactly the same amount in Drake, it
+  counts as ours and is taken back too.
+- **Form 1040 with two saved Forms 1099-NEC, or two Forms 1099-MISC, of the same payer:** when UpTax now counts that income in a Schedule C, this version cannot tell which of the two forms is ours. Both stay and are
+  named, and Drake can count them on top of the Schedule C until you delete them.
+- **Forms 1120 (line 10) and 1065 (line 7) with other income:** 0.2.123 and older could leave the amount out of Drake's total income. Compare total income with UpTax and send the return again if it
+  differs. As before, a second send of a business return is refused when something was typed into the return in Drake. Then enter the items on the worksheet there (Ctrl+W on the "itemize" box).
+
+Previous production release: **v0.2.123** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.123, source
+`ba00d9c661dceef15dbfa1d3110add97d1eedd89`, installer SHA-256 `adc0c761a139007f62e1ba266d1db18b5986958c037134a7f72bae5b3e220718`).
+It contains everything of 0.2.123. All changes are for Drake, tax year 2026.
+
+This release: **v0.2.124**. Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.124-drakefacts`, commit
+`642c768e85949d24928e0ac1c4cb34ae709a35bf`.
+
+### Added
+
+- Forms 1120-S and 1065: when UpTax has only a part of the address of a shareholder or partner, for example a street without city and ZIP, the pop-up shows that part and asks for the whole
+  address. Before, Drake printed the Schedule K-1 without it. A complete address in UpTax is never asked for and never replaced.
+- Form 1040, cash gifts beside the standard deduction: UpTax leaves gifts out until a receipt is confirmed. The pop-up can now ask for that, but only once UpTax sends the information for it (see Known
+  limitations). "No, or not sure" saves nothing, and the final card names the gifts that UpTax does not count.
+
+### Fixed
+
+- Form 1040, cash gifts beside the standard deduction (a known limitation of 0.2.123): only the gifts that UpTax counts are entered on screen A. The rest is named with its amount. Before, all of them were entered, and Drake deducted
+  more than UpTax. When a state return can count the gifts, the open point says so; check the state deduction then.
+- Forms 1120-S and 1065: a whole address of a shareholder or partner that UpTax has as one text is now split into street, city, state and ZIP, also when the commas are missing. Only certain parts are
+  used; nothing is guessed.
+- Form 1040, documents that UpTax left out as copies: when UpTax proves that a W-2, 1099-R, 1098-E or Schedule K-1 is a copy of one it counts, the card calls it a copy. Before, it asked you to
+  check a form that is already counted.
+- Form 1040, joint return, a Schedule C made only of Forms 1099: when a document names the owner, the business is entered for that person and a note asks you to confirm it. When UpTax only assumed the
+  person, the business is still not entered; the open point now has its name, receipts and net profit, and says which answer is missing.
+- Form 1040, W-2 box 12 and 14: one entry without a code no longer keeps the entries with a code out of Drake. The entry without a code is named with its amount. The code is never guessed.
+- Form 1040, second send: a Form 1099-NEC or 1099-MISC that an earlier send entered with its amount stopped the send when UpTax now counts the income in a Schedule C. The send goes on now. Our own earlier amount is
+  cleared. Another amount stays and is named, because Drake may count it twice.
+- Forms 1120 and 1065, other income (a known limitation of 0.2.123): when UpTax's rows differed from the line by a dollar of rounding, the rows were not attached, and Drake left the whole amount out of total income. The rows are
+  now attached and give UpTax's line. A real difference is one more row, "Other income not itemized", and is named. A Form 1120 with an amount but no rows gets one row.
+- Forms 1120 and 1065, other costs in cost of goods sold: rounded rows now give UpTax's total. When rows and total really differ, the rows are entered and the difference is named, as before.
+- Answers given while UpTax was still calculating: when nothing about the document changed, the answer is now saved after the recalculation. Before, it could be dropped with the note that the
+  question had changed. When the question did change, it is asked again with the reason. When UpTax decided the owner itself meanwhile, the card says which one, if it is not the one you chose.
+- Several Forms 1099-NEC of one business that UpTax groups in another way after the recalculation: the answer is saved for the forms it was given for, and the other forms are asked for.
+- Final card, "Possibly counted twice", a form in two businesses: the card said that Drake counts both although one business was not entered. Now it says which one this send entered. When that is not
+  known, it says nothing about Drake.
+
+### Changed or removed
+
+- No function, no Drake mapping and no file of 0.2.123 was removed. The page and all other tax programs are those of 0.2.123.
+
+### Preservation and validation
+
+- Compared file by file with the installer of 0.2.123: it has 3,937 files, this version has 3,939. None is missing, 14 changed and 2 are new, each for a listed reason. The page, the .NET runtime, all 18 Drake
+  layouts and the files of all other tax programs are the same bytes.
+- Drake importer tests: 13,408 of 13,408 passed on the source of this version. 251 of them pass only in a process of their own, because Drake's own 2025 and 2026 files cannot be loaded together.
+- Desktop tests: 2,424 of 2,430 passed, 5 skipped, 1 failed. The failing test needs a Lacerte file that is not on the build computer. Release tools: 19 of 19.
+- 594 stored UpTax returns were mapped with 0.2.123 and with this version, without Drake: 580 give the same entries. 14 differ, each for a reason listed above. In one of them an amount is no longer entered: a cash gift that
+  UpTax does not count, which is now named. This covers first sends only, without answers from the pop-up.
+- Test sends to Drake 2026, compared with UpTax. They were made with a test build, not with this final package. The program code of both is the same: only comments and the marks of the build differ. 36 different cases
+  (copies of the same return count once): 20 Forms 1040, 9 Forms 1120-S, 4 Forms 1120 and 3 Forms 1065.
+  - Eight of them were sent twice: five Forms 1040 and one each of Forms 1120, 1120-S and 1065. The second send changed nothing. They agree with UpTax within $3 of AGI and $1 of tax. In one Form 1040 the
+    balance due is lower in Drake; it is probably Drake's penalty, not checked.
+  - The others were sent once. Most agree with UpTax or differ by rounding. One Form 1040 has only zeros in both programs and proves nothing.
+  - In seven Forms 1040, AGI is $1 to $4 higher in Drake. In one of them the reason was checked: Drake rounds every trade of a Form 1099-B, and that sum is exactly Drake's AGI. In another one Drake rounds the
+    Forms W-2 and the interest one by one; $1 of the difference stays open, and the tax differs by one step of the tax table. In two more the balance due is also
+    lower in Drake; the card says that this can be the penalty, not checked. The last three look like rounding, not checked.
+  - In three other Forms 1040 the balance due is lower in Drake; it is probably Drake's penalty, not checked. The same is true for a near copy of another return: it has the same income and tax, but another
+    balance due in UpTax. It is not counted as a case of its own.
+  - One more Form 1040 was stopped before Drake, and nothing was sent: the name we had made up for the test did not match the name on a document. It is not in the 36.
+  - Two Forms 1040 with itemized gifts have a lower taxable income and tax in Drake (see Known limitations, the 0.5% floor).
+  - One Form 1120 is wrong in Drake: the pay of officers is missing (see Known limitations).
+- The pop-up windows, the final card and the update window of the final package were opened with made-up data, also on a small screen: all checks passed. This was not a send to Drake.
+- The packaged program starts as 0.2.124 and shows the update screen without a network. Its page opens up to the sign-in page.
+- Installed over 0.2.123 on one Windows 11 PC: all 3,552 files are the same as in the package. The installed program starts, opens UpTax and is signed in. Nothing was sent to Drake with it yet.
+- Not tested: a send to Drake with this final package; the question about cash gifts with a real UpTax return, because UpTax does not send its open point yet; other income of a Form 1065 in a live send; the update
+  offer inside an older UpTax, which is only possible after publishing; a first installation on an empty computer; the test suites of the other tax programs, whose files are the same as in 0.2.123.
+
+### Upgrade steps
+
+- Install over 0.2.123 or an older version, or let the updater do it.
+- Returns that are already in Drake: see the points at the top.
+
+### Known limitations
+
+- Form 1040, cash gifts beside the standard deduction: UpTax does not yet send this app the information it needs to ask about the receipts, so for now the pop-up does not ask. Gifts that UpTax does not
+  count are not entered in Drake; the final card names them. Whether they count is for the preparer to decide from the receipts.
+- Form 1040, itemized gifts to charity: from 2026 the law takes 0.5% of AGI off the deduction. UpTax does this, Drake 2026 does not do it yet. Drake then shows a larger deduction, a lower taxable income and a
+  lower tax than UpTax. When this explains the difference, the final card says so. Check these returns again when Drake has updated. This is not new in this version.
+- Form 1120, pay of officers (line 12): when UpTax has only the total and no officers, the amount is not in Drake, because Drake takes line 12 only from the officers listed on Form 1125-E. The final
+  card names the amount. Enter the officers in Drake, or in UpTax before you send. Older versions do the same.
+- The other limitations of 0.2.123, 0.2.122, 0.2.121, 0.2.120, 0.2.119 and 0.2.118 still apply.
+
 ## v0.2.123 - 2026-12-31 (Published)
 
 Previous: v0.2.122. This release: v0.2.123.
