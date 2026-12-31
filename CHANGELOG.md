@@ -1,3 +1,149 @@
+## v0.2.122 - 2026-12-31 (Published)
+
+Previous: v0.2.121. This release: v0.2.122.
+
+**Before you send a return again:**
+
+- Form 1040: empty rows that an earlier version added to a Drake return on a second send are not deleted. Delete them in Drake.
+- As before, a second send of a business return is refused when something was typed into the return in Drake. Nothing in Drake changes then.
+- **Form 1120, Schedule K, question 29c:** 0.2.121 and older entered this answer the wrong way round: a "Yes" printed as "No" (with Drake's message 1132), a "No"
+  printed as "Yes". Send a Form 1120 with an answer to 29c again, or correct the answer in Drake.
+- **Form 1065, Schedule B, question 1:** partnerships sent with 0.2.121 or older can show "Other" with the text "1,065.00". Sending the return again removes the mark,
+  unless the send is refused. It is refused when something was typed into the return in Drake, or when UpTax has no copy of its earlier send on this computer (for example,
+  because another computer sent it). Then you correct the mark in Drake. Enter the type of partnership in Drake when UpTax does
+  not have it.
+- **S corporation returns (Form 1120-S) with a sold building that were sent with 0.2.121 or older can show the unrecaptured section 1250 gain twice.**
+  Compare Schedule K line 8c in Drake with UpTax. If it is too high, send the return again and compare once more.
+
+Previous production release: **v0.2.121** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.121, source
+`6db2377c49e1d5aad03e1ed483bb465a6da3fe61`, installer SHA-256 `3868a7a08882529629fcb4c5b4ac424493c84383a5f98c3d7f079d275c89b590`).
+Source: https://github.com/uptaxai/uptax-integrations, branch `release/desktop-0.2.122-drakefacts`, commit `ecd1d149f1bea204efaf77048f55373523c339a8`. This release contains the whole
+of 0.2.121. All changes are for Drake, tax year 2026.
+
+### Added
+
+- Forms 1120-S and 1065, shareholders and partners: when UpTax has no SSN or EIN for an owner, the pop-up asks for it. On the same card you can enter a
+  missing address. The answers are saved in UpTax's own list of owners. A number or an address that UpTax already has is never replaced. You can leave
+  blank what you do not have yet: the return is sent, the owner is named, and Drake prints that Schedule K-1 without it.
+  - When UpTax only read the owners from the documents, saving an answer also confirms all owners with the shares shown on the card. The card says so.
+    If owners or shares changed, leave the card blank and enter them in UpTax (Client & facts).
+- Forms 1120, 1120-S and 1065, the business itself: when UpTax does not have the EIN, the legal name or the address, the pop-up asks for them and saves
+  them in UpTax. Drake keeps a return by its EIN and name, so nothing can be sent without these two. A missing address alone does not stop the return.
+- An SSN or EIN typed into the pop-up is checked before it is saved. Numbers that nobody can have are refused everywhere. For the owners and the business also:
+  - A number typed at the wrong owner, and one number for two owners or for an owner and the business, are refused. The message shows at most the last
+    four digits.
+  - When an owner's number does not agree with what UpTax read from a document, you can tick that the document is wrong and use the number you entered. When it does
+    not agree with UpTax's own saved list, correct it in UpTax.
+  - When the EIN of the business does not agree with a Form 1099 of the return, UpTax leaves that form out and the send stops. Enter the EIN that is printed on the form; if the form itself is wrong, correct it in UpTax.
+- Addresses typed into the pop-up are checked against what Drake takes (35 characters for the street, 22 for the city, plain letters). The message names
+  what does not fit. This also applies to the taxpayer's mailing address on Form 1040.
+- Form 1040, joint returns: the question who owns a rental now also offers "Joint" when UpTax has no owner for the rental.
+- Form 1040, Schedule E: when the rents in Drake are more than UpTax's total (line 23a), the note names both amounts. A rent can be in Drake twice, or UpTax
+  can have left one out. Compare the properties.
+
+### Changed
+
+- Form 1040, sold rentals and farms (Form 4797):
+  - The sale is linked to its own rental or farm in Drake, also when that entry comes from UpTax's Schedule E or the house stood empty all year.
+  - When it is not certain which rental or farm was sold, the sale is not entered. The note names it and says what to choose or enter in Drake.
+  - Buildings held one year or less are entered as an ordinary sale in Part II when the totals agree. Before, they were only named.
+- Form 1040: a Schedule K-1, Form 1099-NEC or Form 1099-MISC from which UpTax read no name, no tax ID and no amount is no longer entered as an empty row. The
+  note names the document, so that you can look at it. Forms with any other fact on them are still entered.
+- Forms 1120-S and 1065: the notes name each shareholder or partner whose tax ID is missing. Before, they spoke of a missing taxpayer SSN.
+- Send to Drake: when something in UpTax changed while it was writing the file, the file is not used and nothing is sent. Send the return again.
+- Form 1040 with very many stock sales: preparing the return for Drake takes much less time.
+
+### Fixed
+
+- Form 1040, second send of a return: forms without a name and an amount were added again with every send. Each one now finds its own row from the send
+  before.
+- Form 1040, sold rentals: when another rental or farm was not entered in Drake, a sale could be linked to the wrong property.
+- Form 1065, Schedule B, question 1: when UpTax did not state the type of partnership, "Other" with the text "1,065.00" could be marked. Now nothing is
+  marked then: enter the type in Drake.
+- Form 1040, joint returns: the pop-up asked again for the owner of a rental that UpTax already has as joint.
+- Form 1120, Schedule K, question 29c: a "Yes" of UpTax was printed as "No" in Drake, and a "No" as "Yes". Now both print as UpTax has them.
+  For a "No", UpTax checks Drake's box for audited financial statements and income above $500 million, the only way to print "No". Drake then asks for Form 4626
+  (message 1132) before e-file, and UpTax does not prepare that form. After a "No", and when UpTax has no answer (Drake then prints "Yes" by itself), the preparer is
+  asked to review the answer. This was read on printed forms with the box set by hand and in the importer tests; the Form 1120 sent live had no answer in UpTax.
+- Form 1120-S, sale of a building: the unrecaptured section 1250 gain (Schedule K line 8c and box 8c of the Schedules K-1) was counted twice in Drake,
+  because Drake works it out from the sale and UpTax entered it as well. Now only the part that Drake does not work out itself is entered. When it is not
+  certain what Drake counts, the amount is named and not entered.
+
+### Changed or removed
+
+- No function and no file was removed.
+- The page and all other tax programs are those of 0.2.121. In the app, only the pop-up, the checks and the final card of a send to Drake changed.
+  One of these files (transfer-validator.js) is also packed beside the CCH and Lacerte parts; they do not use the change.
+  Supported forms and tax years are the same.
+
+### Preservation and validation
+
+- Compared file by file with the installer of 0.2.121: all 3,906 files of 0.2.121 are there, none is missing, 3 were added and 18 changed, each with a reviewed
+  reason. All 18 Drake screen layouts are the same, and no Drake mapping of 0.2.121 was removed.
+- 594 stored returns were prepared with 0.2.121 and with this version, without Drake: no amount changed. The only differences are the wrong mark on Form 1065,
+  question 29c on Form 1120, and empty K-1 rows. Answers given in the pop-up are not part of this comparison.
+- Drake importer tests: 12,647 of 12,647 passed; 245 of them only in a process of their own. Desktop tests: 2,115 of 2,121 passed, 5 skipped, 1 failed. The failing
+  test needs a Lacerte file that is not on the build computer.
+- Sent live to Drake 2026 with this build and compared with UpTax, all with matching totals apart from rounding: two Forms 1120-S, three Forms 1120 and two Forms 1065.
+  A "No" to question 29c was read on the printed Form 1120 and is right.
+  The new questions for the EIN and address of the business (one 1120-S, one 1065) and for the tax ID and address of a shareholder came up and were saved. The
+  shareholder's tax ID, address and kind were read on the printed Schedule K-1, and Schedule B question 1 of a Form 1065 on the printed form: nothing is
+  marked wrongly any more. One more Form 1120-S was stopped on purpose: the EIN that was typed did not agree with its Form 1099-NEC, and nothing was sent.
+  Form 1040: three returns. Two match UpTax's income and total tax apart from rounding; the balance due of one is slightly lower in Drake, as before this version. The
+  third differs by the same amounts as before: mostly a net operating loss of an earlier year, which Drake 2026 does not deduct yet, and one item that the card names as open.
+- Sent again over a return that was already in Drake: one Form 1065 and two Forms 1040 over files saved by an earlier version, and one Form 1040 with many documents
+  over a file saved by this version. The saved files of the Forms 1040 were read: no row was added twice.
+- The window checks passed and the packaged program starts; the check of the pop-up needed corrected example data. The two new cards of the pop-up were checked by tests only,
+  not in a window at that time; both came up in the live sends above. Installed over the published 0.2.121 on a separate Windows PC: all 3,552 installed files are
+  identical to the build, the program starts and its data folder is kept.
+- Not tested: the automatic update from 0.2.121 (only possible after publishing), and a first installation on an empty computer. No return with a sold rental, farm or
+  building was sent live. One made-up return with a rental house held one year or less was read on Drake's printed Form 4797 and was right; property held longer and farms
+  were checked in the importer tests only. The new "Joint" answer for rentals and a "Yes"
+  for question 29c were not sent live with this version either.
+
+### Upgrade steps
+
+- Install over 0.2.121 or an older version, or let the updater do it.
+- Returns that are already in Drake: see the points at the top.
+
+### Known limitations
+
+- An address outside the US cannot be entered in the pop-up. Enter it in UpTax.
+- When UpTax read the owners only from the documents and their shares do not add up to exactly 100 percent, the pop-up cannot save a tax ID or an address.
+  The owners are named; enter them in UpTax.
+- Business returns, found by reading the printed forms of made-up returns. Check these in Drake before filing, UpTax does not point them out on the return:
+  - Form 1065, a partner who left or came during the year: the Schedules K-1 can give the income to the wrong one of the two. Compare each K-1 with UpTax.
+  - Form 1065, Schedule B, questions 2a and 2b (a partner with 50 percent or more): UpTax can answer "No" although a partner has 50 percent or more. Compare them
+    with the list of partners. With a "Yes", Schedule B-1 is needed.
+  - Forms 1065 and 1120, the question about payments that need a Form 1099 (Schedule B 16a, Schedule K 15a): UpTax can answer "No" although rent or fees were
+    paid. Check the answer.
+  - Form 1065, self-employment income (Schedule K line 14, K-1 box 14) can differ from UpTax. The type of partnership on Schedule B can be blank.
+  - Schedule M-1 line 1 and Schedule M-2 (Forms 1065 and 1120) can differ from UpTax even when Schedule L agrees.
+  - Form 1065, sale of a building: Drake prints the unrecaptured section 1250 gain also in box 20, code AD, of the Schedules K-1 and in the statement of
+    Schedule K, line 20. Line 9c and box 9c are right.
+  - Form 1120, line 20: when a section 179 question is still open in UpTax, the depreciation is missing and the income is too high.
+  - Form 1120-S: Form 4562 can be missing or incomplete, although the deduction on page 1 is right.
+  - Forms 1065 and 1120-S: "Final return" and "Final K-1" are not marked.
+  - Qualified business income from a Schedule K-1 that the company itself received is not carried into the statement for its owners.
+- When UpTax's own list of partners differs from the one in the file, the pop-up can ask for a partner's tax ID and then refuse to save it. Confirm the partners in
+  UpTax and send again.
+- Form 1040, foreign tax credit (Form 1116): foreign tax on fund dividends can be counted twice in Drake. The credit or the carryover to 2027 is then too high.
+  Compare the foreign taxes on Form 1116 with the documents.
+- Form 1040, foreign tax on a Form 1099-DIV or 1099-INT: Drake needs a valid country for e-filing (message 5901). When the form says "See detail" or "Various", UpTax
+  enters these words, and Drake does not accept them. Choose the country in Drake, or RIC for a mutual fund.
+- Form 1040, second send with foreign wages that have no Form W-2: when Form 2555 cannot be entered, the message says to enter the wages on screen FEC, although the first
+  send already entered them. Look at screen FEC first: enter only wages that are not there yet, never the same amount twice, and add
+  the exclusion on screen 2555. When UpTax no longer has these wages, or has them on a Form W-2, delete the entry
+  on screen FEC, because UpTax does not name it.
+- Form 1040, child care paid by an employer (Form W-2 box 10): when these benefits use up the whole child care credit, the care costs are not entered in Drake, and Drake may
+  then tax the benefits. UpTax Desktop names this with the amounts. Enter the care costs and the employer's part on Drake screen 2, and the amounts paid to the providers on
+  screen 2441.
+- Form 1040, second send after a dependent was removed in UpTax: the dependent stays in Drake and can still give a child tax credit. Delete the dependent in Drake.
+- Form 1040, dependents: a "grandson" or "granddaughter" is not matched to Drake's "Grandchild", and no note says so. Check the relationship in Drake; the child
+  tax credit and the earned income credit depend on it.
+- Form 1040, premium tax credit (Form 8962): in a test, Drake 2026 left line 7 blank, so the credit was too high. Compare it with UpTax.
+- The other limitations of 0.2.121, 0.2.120, 0.2.119 and 0.2.118 still apply.
+
 ## v0.2.121 - 2026-12-30 (Published)
 
 Release: https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.121
