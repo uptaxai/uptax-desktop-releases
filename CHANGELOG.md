@@ -1,3 +1,115 @@
+## v0.2.125 - 2027-01-01 (Published)
+
+Previous: v0.2.124. This release: v0.2.125.
+
+**Before you send a return again:**
+
+- **Form 1120-S, officers' pay:** with 0.2.124 and older, Drake can count officers' pay as a deduction although UpTax deducts nothing for officers. Drake's ordinary business income is then lower than
+  UpTax's. Compare the officers' pay (Form 1120-S, line 7) with UpTax, and send the return again if they differ.
+- **Form 1120, officers' pay (line 12):** 0.2.124 and older did not enter the pay when UpTax had only the total, and entered only the listed officers' pay when it did not add up to line 12. An officer whose name was
+  missing or too long for Drake was left out too. Compare line 12 with UpTax, and send the return again if it differs.
+- **Form 1120-S, Schedule M-2 line 7:** 0.2.124 and older leave Drake with all distributions on line 7, also the part above the accumulated adjustments account. When the shareholders received
+  distributions, compare Schedule M-2 line 7 with UpTax, and send the return again if it differs.
+- **Form 1120-S, names of shareholders:** 0.2.124 and older entered only the first and the last word of a name. "Avery Q Sample Jr" became "AVERY JR", also on the Schedule K-1. Compare the names of the
+  shareholders in Drake, and send the return again if a part is missing. On Forms 1065 and 1120 "Jr" became the last name; compare the partners and officers too.
+- **Form 1120-S, loans from shareholders:** Drake counts a loan only when its shareholder is written on screen LOAN exactly as in Drake's own list, which comes from screen K1E. Seen in Drake 2026 with an invented
+  return: after the last name of a shareholder was changed on screen K1E, the loan of this shareholder was missing in the loan statement and on Schedule L line 19, and the repayment was missing on Schedule K
+  line 16e. We saw no message about it. After the shareholder was chosen again on screen LOAN, the loan and the repayment were back. The same is to be expected after a change of the ID number; we did not try that.
+  From the program code of 0.2.124 and older it follows that a loan can also be missing without any change in Drake, mainly when the shareholder is a trust, an estate, an exempt organization or a disregarded
+  entity with a name of three or more words, when a person's name has an accent, or when a name is very long.
+  Compare Schedule L line 19 and Schedule K line 16e with UpTax. If a loan is missing:
+  - Nothing was changed in this return in Drake, and it was last sent from this PC with 0.2.118 or newer: send it again with 0.2.125. Then open the groups
+    on the card: "Not imported — enter in Drake" says when the loans were not entered one by one.
+  - Otherwise a new send is refused, and nothing is overwritten. Correct the loan in Drake: choose the shareholder again on screen LOAN, in the loan record that is already there, and compare both lines after
+    Calculate. Do not add a second record, or the loan can count twice. After a change in Drake, a later send of this return is refused.
+  - Only as the last way: delete the return in Drake and send it again. Everything that was typed into it in Drake is then lost. With a Pay Per Return licence, ask Drake first whether this uses another return.
+- **Form 1120-S, whenever you change the name or the ID number of a shareholder on screen K1E:** choose the shareholder again on screen LOAN. This also applies to returns sent with 0.2.125.
+- As before, a second send of a business return is refused when something was typed into the return in Drake. A message says so, and nothing in Drake changes then.
+
+Previous production release: **v0.2.124** (https://github.com/uptaxai/uptax-desktop-releases/releases/tag/v0.2.124, source
+`642c768e85949d24928e0ac1c4cb34ae709a35bf`, installer SHA-256 `9c19bf0eae17db90143658a9ccb61967f7ff332141af75d772d606a0d04ed684`).
+It contains everything of 0.2.124. All changes are for Drake, tax year 2026, except one: the name of a new client in Drake is read in the new way for 2025 too.
+
+This release: **v0.2.125**. Source: https://github.com/uptaxai/uptax-integrations, branch release/desktop-0.2.125-drakefacts, commit
+b4f2d7728b8846d673884c3c0e9cf2d25e5935d2.
+
+### Added
+
+- Forms 1120 and 1120-S: when the officers' pay in UpTax does not add up to the officers' list, the pop-up asks for the officers. Pay that is claimed elsewhere on the return is named. An SSN that UpTax shows
+  only in part is asked for. Nothing is saved when the officers changed in UpTax meanwhile.
+- Forms 1120-S and 1065: when UpTax read the owners in two ways, the pop-up shows both lists and asks. An incomplete tax ID or address is shown and stays; a masked tax ID is asked for.
+- All four Drake forms: when UpTax has no income and no expenses (Form 1040: no income and no tax) and took no amounts from a document, a window says so before the send, names the documents and says what
+  helps. Cancel is preselected when nothing else is asked; you can still send. The final card says it first. For a return without any amounts, totals that are 0 in both programs
+  are not called a match any more.
+- All four Drake forms: also when UpTax has amounts, the final card names at the top the documents UpTax took no amounts from, with UpTax's reason (four by name, the others are counted), and says that the
+  return is not finished. Papers that seldom have an entry of their own are left out there. The window before the send names these documents too, but does not open for them alone.
+
+### Fixed
+
+- Form 1120-S, Schedule M-2 line 7: distributions above the accumulated adjustments account no longer count on this line. The part above the account is entered as a minus on screen M2 and named. Schedule K
+  line 16d and the Schedules K-1 keep the whole amount. When UpTax does not say why the amounts differ, or has no such account, nothing is entered there and the card names the amounts.
+- Form 1120: officers' pay is always entered on screen E. What is missing of the officers is named. A row with the rest of the pay belongs to no officer; the card says so and what to do with it.
+- Form 1120-S: pay of an officer that UpTax does not deduct is named and not entered, because Drake would deduct it. Missing officers and a missing or incomplete Form 1125-E are named.
+- Forms 1065 and 1120-S: missing owners, and shares that do not reach 100 percent, are named with who is there.
+- Forms 1120, 1120-S and 1065: a Form 4797 total and a capital gain without details are entered as a total and named, on Form 1065 also partnership income on line 4. Negative depreciation is named.
+- Form 1065: a capital gain is not entered as a total when UpTax counts Form 1099-B sales that are not entered. Capital gain distributions beside such sales are named.
+- Forms 1120, 1120-S and 1065: a cost of goods sold that differs from UpTax by up to 3 is named, and so are rows that do not fit the 14 rows of a Drake worksheet.
+- Forms 1120 and 1065: assets of the cost of goods sold without a depreciation in UpTax are entered with 0 or named. Depreciation without a cost of goods sold is named.
+- Forms 1120-S, 1065 and 1120: the whole name of a shareholder, partner or officer goes to Drake: first name, middle initial, last name, suffix (such as Jr. or III) and professional designation (such as
+  CPA), each in its own box. A second given name stays with the first name. "Sample, Avery" and last names such as "De La Sample" are understood. A shareholder or partner with a word such as LLC, Inc or Trust
+  in the name is not read as a person. What has no room, what was left off, and a name that can be read in two ways are named with the screen. On Form 1065 a name that is too long is entered whole in one line.
+  The next send corrects a name from an earlier send.
+- Forms 1120-S and 1065: a shareholder or partner with the name of a company, trust or estate whose owner type in UpTax does not say so is named, so that you choose the type in Drake.
+- Form 1040, the recipient on Forms 1099-NEC and 1099-MISC and the third-party designee: "Sample, Avery" is no longer entered with the names exchanged. There, and in the name of a new client in Drake, "Jr" is no
+  longer the last name.
+- Form 1120-S, loans from shareholders: the shareholder of a loan is written exactly as in Drake's own list. When the ID number is missing, when the card asks you to check or complete the name of a shareholder, or
+  when the name cannot be written as in the list (a name that is too long, a person's name with an accent), all loans stay as one total on Schedule L line 19, and the card names them with the reason under
+  "Not imported — enter in Drake" (open the group). The repayments on Schedule K line 16e are then not entered, and the same list names them without the amount: enter the loans with their repayments on
+  screen LOAN in Drake. Line 19 can stay as it is: seen in Drake 2026, an amount on line 19 wins and the loans are not added to it. When the loans add up to something else, line 19 keeps its own amount, and we
+  saw no message about it, so compare both after Calculate. When the loans are entered, what to do there after a change on screen K1E stands
+  on the card only in the review notes, "Preparer review — from UpTax" (open the group Schedule L), and is easy to miss.
+- Forms 1065 and 1120, taxes and licenses: when the parts in UpTax do not give its total, Drake still deducts the total. The difference on "Other taxes" is now named with both amounts.
+- Final card, business returns: missing owners, officers, assets, sales and combined rows are shown openly, not inside closed lists. A Schedule K capital gain that was entered as a total is not called missing.
+
+### Changed or removed
+
+- No function, no Drake mapping and no file of 0.2.124 was removed. The page is that of 0.2.124. The other tax programs work as in 0.2.124; in some of their files only comments changed.
+
+### Preservation and validation
+
+- Compared file by file with the installer of 0.2.124: it has 3,939 files, this version has 3,942. None is missing, 102 changed and 3 are new, each for a listed reason. In 78 of the 102 only comments changed. The page, the .NET
+  runtime and all 18 Drake layouts are the same bytes. In the Drake mapping lists of Forms 1065, 1120 and 1120-S only descriptions changed.
+- Drake importer tests: 13,654 of 13,654 passed on the same program code; since then only comments in the importer source changed. 254 of them pass only in a process of their own, because Drake's own 2025 and 2026 files cannot be loaded together.
+- Desktop tests: 2,542 of 2,548 passed, 5 skipped, 1 failed. Release tools: 19 of 19. Two known test failures, both the same in 0.2.124: (1) the failing desktop test needs a Lacerte file that is not on the build computer; (2) one test of the browser extension UpTax Guided (drake-online-2026-sync), which is not part of this program, fails on the build computer only because of Windows line ends; with the line ends of the repository it passes.
+- Schedule M-2 line 7 of Form 1120-S was checked with an earlier build on forms printed by Drake 2026: five made-up returns, and one return of a test firm under made-up names and numbers. Lines 7 and 8 and Schedule K line 16d were those of UpTax.
+- Test sends to Drake 2026 in a test firm. With earlier builds of this version: three returns of Form 1120-S, three of Form 1065 and two of Form 1120, and before them 28 returns of Form 1120-S, nine of them without any amounts, and one of Form 1120. In all of them the totals that Drake's results window shows were those of UpTax, apart from rounding to whole dollars. These builds did not have the corrections of names, shareholder loans and the taxes detail yet. With this package: one return of Form 1120 and one of Form 1120-S. The totals were those of UpTax in both, every compared line in Drake's saved file is the amount that was sent, and a name with a suffix is right. With an earlier package of the same program code (source d1967cdc6): three returns of Form 1120-S, and the totals were those of UpTax in all three. Two were second sends over the old wrong names: in Drake's saved files the names are now right, the suffix stands in its own box, and no row is doubled. The third has one shareholder loan: in the saved file its row, its shareholder and its beginning and ending amounts are right, and nothing is doubled. With the installed program: one return of Form 1065; the totals were those of UpTax, and all 17 compared lines in Drake's saved file are the amounts that were sent. One return of Form 1040 does not agree with UpTax: taxable income and total tax are lower in Drake, and the refund is higher. The reason is known: Drake 2026 does not yet leave out gifts to charity up to 0.5% of AGI (see "Known limitations"). The amounts are the same as in a send of this return on 27 December 2026, so this is not new in this version, and the final card gives the reason. Nothing that the December send entered is missing: 834 entries were written, 827 before, and no screen has fewer fields. A second return of Form 1040, without such gifts, is equal in total tax, with two small differences: adjusted gross income and taxable income are a few dollars higher in Drake, and the balance due is slightly lower. The cause is not proven. The final card names as possible causes the rounding to whole dollars and the underpayment penalty, which Drake figures a little lower, and says that an item that was not entered can also be part of it. The amounts are the same as in its send of 27 December 2026, and nothing that was entered then is missing. For Form 1040 we compared the totals, not every line of the saved file. Drake's results window does not show every line, for example not the shareholders' shares.
+- Installed over 0.2.124 on one Windows 11 PC: all 3,552 files are the same as in the package, and Windows shows version 0.2.125. The installed program starts and is signed in.
+- Also seen in these sends: the new window and the first line of the final card for a return without amounts, and the question with two owner lists on Form 1120-S. On Form 1065 that question was tested with made-up data only.
+- Not tested: the update offer inside an older UpTax, which is only possible after publishing; a first installation on an empty computer; the test suites of the other tax programs, in whose files only comments changed.
+
+### Upgrade steps
+
+- Install over 0.2.124 or an older version, or let the updater do it.
+- Returns that are already in Drake: see the points at the top.
+
+### Known limitations
+
+- Form 1040, itemized gifts to charity: from 2026 the law takes 0.5% of AGI off the deduction. UpTax does this, Drake 2026 does not do it yet. Drake then shows a larger deduction, a lower taxable
+  income and a lower tax than UpTax. When this explains the difference, the final card says so. Check these returns again when Drake has updated. 0.2.124 and older are the same.
+- Forms 1120-S and 1065, question about the owners' numbers: when you leave a number blank and a document shows a whole number for that owner, UpTax stores the number of the document when you save, and Drake gets it. The window does not say so. Check the numbers on the printed Schedules K-1. 0.2.124 is the same.
+- Final card: the count "Needs you in Drake" is too high for Forms 1120-S. It also counts names and addresses that are in Drake, and amounts that Drake works out itself. The list of points to check on the card is not affected. 0.2.124 is the same.
+- Open points that UpTax itself marks as errors, for example the same books counted twice, are not shown before the send, and the final card only counts them among the review items. Drake can then agree with UpTax although UpTax's amount is wrong. Settle the open points in UpTax before you send. 0.2.124 is the same.
+- Fill report (fill-report.txt, fill-report.json and the sentence "Fill report: N written and read back ... 0 unaccounted"): a value that the import neither entered nor explained can be counted as written. The number "Filled and read back" on the final card is right, because it counts fields read from Drake's saved file. What is written to Drake is not changed by this, and the comparison of the totals is not affected. 0.2.124 is the same.
+- Form 1120-S, loans from shareholders that were entered: the advice to choose the shareholder again on screen LOAN after a change on screen K1E is easy to miss. It stands on the card only among the review notes,
+  in a group that you have to open, and in the list of points in the job folder (manual-completion.txt).
+- Form 1120-S, loans from shareholders: when UpTax has no beginning amounts for Schedule L, the beginning of a loan can stand alone in Drake's beginning column, and that column then does not balance. We saw this
+  in Drake's saved file, not on the printed form. Check the beginning column of Schedule L.
+- Form 1120-S, loans from shareholders that stay as one total: the card names the repayments that were not entered, but without the amount. Take the amount from UpTax.
+- Form 1120-S, loans from shareholders: when UpTax has no Schedule L line 19, the card can still say that line 19 was entered as reported. Check line 19 in Drake.
+- Form 1120-S, two shareholders with exactly the same name that has to be checked: when only the second one has a loan, the loan is entered, and only the general line about screen LOAN warns you. After you
+  correct the name on screen K1E, choose the shareholder again on screen LOAN.
+- The other limitations of 0.2.124 and of the versions before it still apply, except those named above as fixed.
+
 ## v0.2.124 - 2026-12-31 (Published)
 
 Previous: v0.2.123. This release: v0.2.124.
